@@ -10,12 +10,12 @@ H = W * 16 // 9
 S = 1080                      # lado do quadrado intermediário
 START, MAX = 0.42, 0.80       # tamanho do quadro: começa em 25% da largura, para em 80%
 # (arquivo, início, fim, [trechos com bipe, relativos ao início do arquivo])
-CLIPS = [
-    ("dapazz027_2026-12-16-22-51-45_1797472305823.mp4", 0.00, 3.48, [(1.97, 2.77)]),
-    ("org.hydra000_2026-12-16-22-52-01_1797472321519.mp4", 0.07, 1.60, [(1.05, 1.52)]),
-    ("orgwolze__2026-12-16-22-52-15_1797472335007.mp4", 0.00, 5.00, [(1.62, 2.02), (3.50, 3.84)]),
-    ("org_obscuro_2026-12-16-22-52-30_1797472350291.mp4", 0.36, 2.05, [(1.44, 2.00)]),
-    ("shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4", 0.00, 4.30, []),
+CLIPS = [   # corte seco logo depois de "exposed"; só o 1º fica completo ("Exposed na Org [bipe]")
+    ("dapazz027_2026-12-16-22-51-45_1797472305823.mp4", 0.85, 2.88, [(1.94, 2.80)]),
+    ("org.hydra000_2026-12-16-22-52-01_1797472321519.mp4", 0.00, 0.76, []),
+    ("orgwolze__2026-12-16-22-52-15_1797472335007.mp4", 0.00, 1.08, []),
+    ("org_obscuro_2026-12-16-22-52-30_1797472350291.mp4", 0.55, 1.19, []),
+    ("shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4", 0.00, 3.34, []),   # "...tô pensando em expor"
 ]
 CALL = "Screen_Recording_20261216_225811_YouTube.mp4"
 CALL_X, VEL = 230, 1.3
@@ -80,8 +80,8 @@ run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1]
      f"[0:v]tpad=stop_mode=clone:stop_duration={TC:.3f}[a];"
      f"[1:v]format=yuva420p,fade=t=in:st=0:d={FADE}:alpha=1,setpts=PTS+{O:.3f}/TB[b];"
      f"[a][b]overlay=eof_action=pass,format=yuv420p[vout];"
-     f"[0:a]afade=t=out:st={O:.3f}:d={FADE}[x];[1:a]afade=t=in:d={FADE},adelay={int(O * 1000)}:all=1[y];"
-     f"[x][y]amix=inputs=2:normalize=0:duration=longest[aout]",
+     f"[0:a]afade=t=out:st={O:.3f}:d={FADE},apad[x];[1:a]afade=t=in:d={FADE},adelay={int(O * 1000)}:all=1[y];"
+     f"[y][x]amix=inputs=2:normalize=0:duration=first[aout]",   # apad: ffmpeg velho do GitHub deixava buraco
      "-map", "[vout]", "-map", "[aout]", "-t", f"{O + TC:.3f}", *enc, OUT + "dentro.mp4"])
 T = TE    # o quadro cresce durante os exposeds e para quando a call entra
 lado = f"trunc(({START}+({MAX}-{START})*min(1,t/{T:.2f}))*{W}/2)*2"
