@@ -17,7 +17,7 @@ PL = json.load(open("cenas2/plano.json"))["cenas"]
 ins, fc, ant = [], [], "[c0]"
 for k, c in enumerate(PL):
     ins += ["-i", f"{S}{c['pasta']}.mp4"]
-    fc.append(f"[{k}:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p,settb=AVTB,tpad=stop_mode=clone:stop_duration=0.5,trim=0:{c['dur']:.3f},setpts=PTS-STARTPTS[c{k}]")
+    fc.append(f"[{k}:v]scale=1080:1920,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.5,trim=0:{c['dur']:.3f},setpts=PTS-STARTPTS,fps=30[c{k}]")
 for k, c in enumerate(PL[1:], 1):
     tr, d = (c["transicao"], c["lead"]) if c["transicao"] else ("fade", 0.034)
     off = c["ini"] - d
