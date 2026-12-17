@@ -1,0 +1,107 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    #l-win { position: absolute; left: 312px; top: 360px; width: 456px; background: #c0c0c0; border: 4px solid #fff; border-right-color: #6c6c6c; border-bottom-color: #6c6c6c; box-shadow: 0 40px 100px rgba(0,0,0,.8); }
+    #l-title { height: 40px; background: linear-gradient(90deg,#000a7a,#1084d0); color: #fff; font: 700 32px/40px Roboto, sans-serif; padding-left: 12px; }
+    #l-bar { height: 56px; display: flex; align-items: center; justify-content: center; }
+    #l-face { width: 40px; height: 40px; border-radius: 50%; background: #ffe100; border: 3px solid #000; }
+    #l-grid { position: relative; left: 10px; width: 432px; height: 432px; margin-bottom: 10px; }
+    .ot { position: absolute; width: 48px; height: 48px; background: #c0c0c0; border: 5px solid #fff; border-right-color: #7b7b7b; border-bottom-color: #7b7b7b; }
+    .of { position: absolute; inset: -5px; background: #bdbdbd; border: 1px solid #8a8a8a; color: #0000ff; font: 900 28px/48px Roboto, sans-serif; text-align: center; opacity: 0; }
+    #l-flash { position: absolute; inset: 0; background: #f3d77a; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="lembra" data-width="1080" data-height="1920">
+    <div id="l-win"><div id="l-title">Campo Minado</div><div id="l-bar"><div id="l-face"></div></div><div id="l-grid">
+<div id="lo0-0" class="ot" style="left:0px;top:0px"></div>
+<div id="lo0-1" class="ot" style="left:48px;top:0px"></div>
+<div id="lo0-2" class="ot" style="left:96px;top:0px"></div>
+<div id="lo0-3" class="ot" style="left:144px;top:0px"></div>
+<div id="lo0-4" class="ot" style="left:192px;top:0px"></div>
+<div id="lo0-5" class="ot" style="left:240px;top:0px"></div>
+<div id="lo0-6" class="ot" style="left:288px;top:0px"></div>
+<div id="lo0-7" class="ot" style="left:336px;top:0px"></div>
+<div id="lo0-8" class="ot" style="left:384px;top:0px"></div>
+<div id="lo1-0" class="ot" style="left:0px;top:48px"></div>
+<div id="lo1-1" class="ot" style="left:48px;top:48px"></div>
+<div id="lo1-2" class="ot" style="left:96px;top:48px"></div>
+<div id="lo1-3" class="ot" style="left:144px;top:48px"></div>
+<div id="lo1-4" class="ot" style="left:192px;top:48px"></div>
+<div id="lo1-5" class="ot" style="left:240px;top:48px"></div>
+<div id="lo1-6" class="ot" style="left:288px;top:48px"></div>
+<div id="lo1-7" class="ot" style="left:336px;top:48px"></div>
+<div id="lo1-8" class="ot" style="left:384px;top:48px"></div>
+<div id="lo2-0" class="ot" style="left:0px;top:96px"></div>
+<div id="lo2-1" class="ot" style="left:48px;top:96px"></div>
+<div id="lo2-2" class="ot" style="left:96px;top:96px"></div>
+<div id="lo2-3" class="ot" style="left:144px;top:96px"></div>
+<div id="lo2-4" class="ot" style="left:192px;top:96px"></div>
+<div id="lo2-5" class="ot" style="left:240px;top:96px"></div>
+<div id="lo2-6" class="ot" style="left:288px;top:96px"></div>
+<div id="lo2-7" class="ot" style="left:336px;top:96px"></div>
+<div id="lo2-8" class="ot" style="left:384px;top:96px"></div>
+<div id="lo3-0" class="ot" style="left:0px;top:144px"></div>
+<div id="lo3-1" class="ot" style="left:48px;top:144px"></div>
+<div id="lo3-2" class="ot" style="left:96px;top:144px"></div>
+<div id="lo3-3" class="ot" style="left:144px;top:144px"><div id="lo3-3f" class="of">1</div></div>
+<div id="lo3-4" class="ot" style="left:192px;top:144px"><div id="lo3-4f" class="of"></div></div>
+<div id="lo3-5" class="ot" style="left:240px;top:144px"><div id="lo3-5f" class="of"></div></div>
+<div id="lo3-6" class="ot" style="left:288px;top:144px"></div>
+<div id="lo3-7" class="ot" style="left:336px;top:144px"></div>
+<div id="lo3-8" class="ot" style="left:384px;top:144px"></div>
+<div id="lo4-0" class="ot" style="left:0px;top:192px"></div>
+<div id="lo4-1" class="ot" style="left:48px;top:192px"></div>
+<div id="lo4-2" class="ot" style="left:96px;top:192px"></div>
+<div id="lo4-3" class="ot" style="left:144px;top:192px"><div id="lo4-3f" class="of"></div></div>
+<div id="lo4-4" class="ot" style="left:192px;top:192px"><div id="lo4-4f" class="of"></div></div>
+<div id="lo4-5" class="ot" style="left:240px;top:192px"><div id="lo4-5f" class="of">1</div></div>
+<div id="lo4-6" class="ot" style="left:288px;top:192px"></div>
+<div id="lo4-7" class="ot" style="left:336px;top:192px"></div>
+<div id="lo4-8" class="ot" style="left:384px;top:192px"></div>
+<div id="lo5-0" class="ot" style="left:0px;top:240px"></div>
+<div id="lo5-1" class="ot" style="left:48px;top:240px"></div>
+<div id="lo5-2" class="ot" style="left:96px;top:240px"></div>
+<div id="lo5-3" class="ot" style="left:144px;top:240px"><div id="lo5-3f" class="of"></div></div>
+<div id="lo5-4" class="ot" style="left:192px;top:240px"><div id="lo5-4f" class="of">1</div></div>
+<div id="lo5-5" class="ot" style="left:240px;top:240px"><div id="lo5-5f" class="of"></div></div>
+<div id="lo5-6" class="ot" style="left:288px;top:240px"></div>
+<div id="lo5-7" class="ot" style="left:336px;top:240px"></div>
+<div id="lo5-8" class="ot" style="left:384px;top:240px"></div>
+<div id="lo6-0" class="ot" style="left:0px;top:288px"></div>
+<div id="lo6-1" class="ot" style="left:48px;top:288px"></div>
+<div id="lo6-2" class="ot" style="left:96px;top:288px"></div>
+<div id="lo6-3" class="ot" style="left:144px;top:288px"></div>
+<div id="lo6-4" class="ot" style="left:192px;top:288px"></div>
+<div id="lo6-5" class="ot" style="left:240px;top:288px"></div>
+<div id="lo6-6" class="ot" style="left:288px;top:288px"></div>
+<div id="lo6-7" class="ot" style="left:336px;top:288px"></div>
+<div id="lo6-8" class="ot" style="left:384px;top:288px"></div>
+<div id="lo7-0" class="ot" style="left:0px;top:336px"></div>
+<div id="lo7-1" class="ot" style="left:48px;top:336px"></div>
+<div id="lo7-2" class="ot" style="left:96px;top:336px"></div>
+<div id="lo7-3" class="ot" style="left:144px;top:336px"></div>
+<div id="lo7-4" class="ot" style="left:192px;top:336px"></div>
+<div id="lo7-5" class="ot" style="left:240px;top:336px"></div>
+<div id="lo7-6" class="ot" style="left:288px;top:336px"></div>
+<div id="lo7-7" class="ot" style="left:336px;top:336px"></div>
+<div id="lo7-8" class="ot" style="left:384px;top:336px"></div>
+<div id="lo8-0" class="ot" style="left:0px;top:384px"></div>
+<div id="lo8-1" class="ot" style="left:48px;top:384px"></div>
+<div id="lo8-2" class="ot" style="left:96px;top:384px"></div>
+<div id="lo8-3" class="ot" style="left:144px;top:384px"></div>
+<div id="lo8-4" class="ot" style="left:192px;top:384px"></div>
+<div id="lo8-5" class="ot" style="left:240px;top:384px"></div>
+<div id="lo8-6" class="ot" style="left:288px;top:384px"></div>
+<div id="lo8-7" class="ot" style="left:336px;top:384px"></div>
+<div id="lo8-8" class="ot" style="left:384px;top:384px"></div>
+    </div></div>
+    <div id="l-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#l-win", { scale: 0.3, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 1.2);
+    tl.fromTo(".of", { opacity: 0 }, { opacity: 1, duration: 0.04, stagger: 0.05 }, 1.7);
+    tl.to("#l-win", { scale: 1.08, duration: 1.8, ease: "sine.inOut" }, 1.5);
+    tl.to("#l-flash", { opacity: 0.9, duration: 0.12, ease: "power2.in" }, 3.2);
+    window.__timelines["lembra"] = tl;
+  </script>
+</template>

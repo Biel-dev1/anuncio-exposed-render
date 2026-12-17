@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    #rod { position: absolute; left: 0; top: 1338px; width: 1080px; text-align: center; font-size: 30px; line-height: 38px; font-weight: 700; color: rgba(255,255,255,.85); letter-spacing: .05em; text-shadow: 0 2px 8px #000; }
+    #rod b { color: #f3d77a; }
+  </style>
+  <div id="root" data-composition-id="rodape" data-width="1080" data-height="1920">
+    <div id="rod"><b>+18</b> · Jogue com responsabilidade</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rod", { opacity: 0.8 }, { opacity: 0.8, duration: 19.2 }, 0);
+    window.__timelines["rodape"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    #rt { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; color: #fff; font-weight: 900; font-size: 58px; line-height: 1.15; text-shadow: 0 6px 24px #000; }
+    #rt b { color: #f3d77a; }
+    #rl { position: absolute; left: 140px; top: 560px; width: 800px; }
+    .it { position: relative; margin-bottom: 46px; opacity: 0; }
+    .w { display: inline-block; font-weight: 900; font-size: 92px; color: #fff; letter-spacing: .02em; text-shadow: 0 6px 20px #000; }
+    .x { position: absolute; left: -20px; top: 50%; width: calc(100% + 40px); height: 16px; margin-top: -8px; background: #ff3b30; border-radius: 8px; transform-origin: left center; box-shadow: 0 0 24px rgba(255,59,48,.8); transform: scaleX(0); }
+  </style>
+  <div id="root" data-composition-id="riscos" data-width="1080" data-height="1920">
+    <div id="rt">UM X1 ONDE VOCÊ<br><b>NÃO PRECISA</b> DE:</div>
+    <div id="rl">
+      <div id="ri0" class="it"><span class="w">MIRA</span><div id="rx0" class="x"></div></div>
+      <div id="ri1" class="it"><span class="w">SENSE</span><div id="rx1" class="x"></div></div>
+      <div id="ri2" class="it"><span class="w">TIME BOM</span><div id="rx2" class="x"></div></div>
+      <div id="ri3" class="it"><span class="w">DUO QUE ENTREGA</span><div id="rx3" class="x"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rt", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ri0", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 1.13);
+    tl.fromTo("#rx0", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 1.63);
+    tl.to("#ri0 .w", { opacity: 0.45, duration: 0.14 }, 1.63);
+    tl.fromTo("#ri1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 2.09);
+    tl.fromTo("#rx1", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 2.59);
+    tl.to("#ri1 .w", { opacity: 0.45, duration: 0.14 }, 2.59);
+    tl.fromTo("#ri2", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 3.19);
+    tl.fromTo("#rx2", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 3.69);
+    tl.to("#ri2 .w", { opacity: 0.45, duration: 0.14 }, 3.69);
+    tl.fromTo("#ri3", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }, 4.51);
+    tl.fromTo("#rx3", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 5.01);
+    tl.to("#ri3 .w", { opacity: 0.45, duration: 0.14 }, 5.01);
+    window.__timelines["riscos"] = tl;
+  </script>
+</template>

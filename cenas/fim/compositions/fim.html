@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    #f-glow { position: absolute; left: 90px; top: 250px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(243,215,122,.45), rgba(243,215,122,0) 65%); opacity: 0; }
+    #f-cw { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; }
+    .crown { display: inline-block; filter: drop-shadow(0 0 30px rgba(243,215,122,.8)); }
+    #f-logo { position: absolute; left: 0; top: 470px; width: 1080px; text-align: center; }
+    .lg { display: block; font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 8px 0 #3d2b0c) drop-shadow(0 0 30px rgba(243,215,122,.55)); }
+    #f-l1 { font-size: 190px; letter-spacing: .02em; } #f-l2 { font-size: 108px; letter-spacing: .12em; margin-top: 10px; }
+    #f-x1 { position: absolute; left: 0; top: 850px; width: 1080px; text-align: center; color: #fff; font-weight: 900; font-size: 70px; letter-spacing: .04em; text-shadow: 0 6px 24px #000; opacity: 0; }
+    #f-btnw { position: absolute; left: 0; top: 980px; width: 1080px; text-align: center; }
+    #f-btn { display: inline-block; padding: 28px 60px; border-radius: 70px; background: linear-gradient(90deg,#9c7a22,#e2bd4c 50%,#f3d77a); color: #120e06; font-weight: 900; font-size: 50px; letter-spacing: .03em; box-shadow: 0 0 60px rgba(243,215,122,.6), 0 20px 50px rgba(0,0,0,.6); opacity: 0; }
+    #f-18 { position: absolute; left: 440px; top: 1130px; width: 200px; height: 200px; border-radius: 50%; border: 10px solid #ff3b30; color: #fff; font: 900 86px/180px Montserrat, sans-serif; text-align: center; background: rgba(0,0,0,.6); box-shadow: 0 0 40px rgba(255,59,48,.6); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="fim" data-width="1080" data-height="1920">
+    <div id="f-glow"></div>
+    <div id="f-cw"><svg class="crown" viewBox="0 0 200 130" width="230" height="150"><defs><linearGradient id="CRG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2bd4c"/><stop offset="1" stop-color="#9c7a22"/></linearGradient></defs><path d="M10 40 L55 80 L100 10 L145 80 L190 40 L170 115 L30 115 Z" fill="url(#CRG)" stroke="#3d2b0c" stroke-width="4"/><circle cx="10" cy="38" r="10" fill="url(#CRG)"/><circle cx="100" cy="10" r="10" fill="url(#CRG)"/><circle cx="190" cy="38" r="10" fill="url(#CRG)"/></svg></div>
+    <div id="f-logo"><span id="f-l1" class="lg">DUELO</span><span id="f-l2" class="lg">DE MINAS</span></div>
+    <div id="f-x1">X1 NA MORAL</div>
+    <div id="f-btnw"><div id="f-btn">duelomines.store</div></div>
+    <div id="f-18">18+</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f-logo", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 0);
+    tl.fromTo("#f-glow", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 0.22);
+    tl.fromTo("#f-cw .crown", { y: -260, opacity: 0, rotation: -12 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "bounce.out" }, 0.3);
+    tl.fromTo("#f-x1", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 1.26);
+    tl.fromTo("#f-btn", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)" }, 2.42);
+    tl.to("#f-btn", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.8);
+    tl.fromTo("#f-18", { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 3.72);
+    tl.to("#f-logo", { opacity: 1, duration: 2.0 }, 3.7);
+    window.__timelines["fim"] = tl;
+  </script>
+</template>

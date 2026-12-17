@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    #pr { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; opacity: 0; }
+    #pr span { display: inline-block; padding: 26px 54px; border-radius: 30px; background: linear-gradient(180deg,#f3d77a,#b8901f); color: #1a1406; font-weight: 900; font-size: 60px; letter-spacing: .04em; box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 60px rgba(243,215,122,.6); }
+    #pr small { display: block; font-size: 30px; letter-spacing: .18em; opacity: .75; margin-bottom: 6px; }
+    #cab { position: absolute; left: 0; top: 940px; width: 1080px; text-align: center; color: #fff; font-weight: 900; font-size: 58px; line-height: 1.15; text-shadow: 0 6px 24px #000; opacity: 0; }
+    #cab b { color: #f3d77a; }
+    .cf { position: absolute; width: 18px; height: 30px; border-radius: 4px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="premio" data-width="1080" data-height="1920">
+    <div id="pr"><span><small>PRÊMIO NO SEU SALDO</small>O DOBRO, NA HORA</span></div>
+    <div id="cab">SÓ A <b>SUA CABEÇA</b><br>CONTRA A DELE</div>
+    <div id="cf0" class="cf" style="left:20px;top:-40px;background:#f3d77a"></div>
+    <div id="cf1" class="cf" style="left:157px;top:-40px;background:#fff3c4"></div>
+    <div id="cf2" class="cf" style="left:294px;top:-40px;background:#d4af37"></div>
+    <div id="cf3" class="cf" style="left:431px;top:-40px;background:#ffffff"></div>
+    <div id="cf4" class="cf" style="left:568px;top:-40px;background:#f3d77a"></div>
+    <div id="cf5" class="cf" style="left:705px;top:-40px;background:#fff3c4"></div>
+    <div id="cf6" class="cf" style="left:842px;top:-40px;background:#d4af37"></div>
+    <div id="cf7" class="cf" style="left:979px;top:-40px;background:#ffffff"></div>
+    <div id="cf8" class="cf" style="left:76px;top:-40px;background:#f3d77a"></div>
+    <div id="cf9" class="cf" style="left:213px;top:-40px;background:#fff3c4"></div>
+    <div id="cf10" class="cf" style="left:350px;top:-40px;background:#d4af37"></div>
+    <div id="cf11" class="cf" style="left:487px;top:-40px;background:#ffffff"></div>
+    <div id="cf12" class="cf" style="left:624px;top:-40px;background:#f3d77a"></div>
+    <div id="cf13" class="cf" style="left:761px;top:-40px;background:#fff3c4"></div>
+    <div id="cf14" class="cf" style="left:898px;top:-40px;background:#d4af37"></div>
+    <div id="cf15" class="cf" style="left:1035px;top:-40px;background:#ffffff"></div>
+    <div id="cf16" class="cf" style="left:132px;top:-40px;background:#f3d77a"></div>
+    <div id="cf17" class="cf" style="left:269px;top:-40px;background:#fff3c4"></div>
+    <div id="cf18" class="cf" style="left:406px;top:-40px;background:#d4af37"></div>
+    <div id="cf19" class="cf" style="left:543px;top:-40px;background:#ffffff"></div>
+    <div id="cf20" class="cf" style="left:680px;top:-40px;background:#f3d77a"></div>
+    <div id="cf21" class="cf" style="left:817px;top:-40px;background:#fff3c4"></div>
+    <div id="cf22" class="cf" style="left:954px;top:-40px;background:#d4af37"></div>
+    <div id="cf23" class="cf" style="left:51px;top:-40px;background:#ffffff"></div>
+    <div id="cf24" class="cf" style="left:188px;top:-40px;background:#f3d77a"></div>
+    <div id="cf25" class="cf" style="left:325px;top:-40px;background:#fff3c4"></div>
+    <div id="cf26" class="cf" style="left:462px;top:-40px;background:#d4af37"></div>
+    <div id="cf27" class="cf" style="left:599px;top:-40px;background:#ffffff"></div>
+    <div id="cf28" class="cf" style="left:736px;top:-40px;background:#f3d77a"></div>
+    <div id="cf29" class="cf" style="left:873px;top:-40px;background:#fff3c4"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pr", { opacity: 0, scale: 0.5, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.5)" }, 2.66);
+    tl.fromTo("#cf0", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 900, rotation: -360, duration: 2.2, ease: "power1.in" }, 1.00);
+    tl.fromTo("#cf1", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 953, rotation: -263, duration: 2.5, ease: "power1.in" }, 1.08);
+    tl.fromTo("#cf2", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1006, rotation: -166, duration: 2.8, ease: "power1.in" }, 1.16);
+    tl.fromTo("#cf3", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1059, rotation: -69, duration: 3.1, ease: "power1.in" }, 1.24);
+    tl.fromTo("#cf4", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1112, rotation: 28, duration: 3.4, ease: "power1.in" }, 1.32);
+    tl.fromTo("#cf5", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1165, rotation: 125, duration: 2.2, ease: "power1.in" }, 1.40);
+    tl.fromTo("#cf6", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1218, rotation: 222, duration: 2.5, ease: "power1.in" }, 1.00);
+    tl.fromTo("#cf7", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1271, rotation: 319, duration: 2.8, ease: "power1.in" }, 1.08);
+    tl.fromTo("#cf8", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1324, rotation: -304, duration: 3.1, ease: "power1.in" }, 1.16);
+    tl.fromTo("#cf9", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1377, rotation: -207, duration: 3.4, ease: "power1.in" }, 1.24);
+    tl.fromTo("#cf10", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1430, rotation: -110, duration: 2.2, ease: "power1.in" }, 1.32);
+    tl.fromTo("#cf11", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1483, rotation: -13, duration: 2.5, ease: "power1.in" }, 1.40);
+    tl.fromTo("#cf12", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1536, rotation: 84, duration: 2.8, ease: "power1.in" }, 1.00);
+    tl.fromTo("#cf13", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1589, rotation: 181, duration: 3.1, ease: "power1.in" }, 1.08);
+    tl.fromTo("#cf14", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 942, rotation: 278, duration: 3.4, ease: "power1.in" }, 1.16);
+    tl.fromTo("#cf15", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 995, rotation: -345, duration: 2.2, ease: "power1.in" }, 1.24);
+    tl.fromTo("#cf16", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1048, rotation: -248, duration: 2.5, ease: "power1.in" }, 1.32);
+    tl.fromTo("#cf17", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1101, rotation: -151, duration: 2.8, ease: "power1.in" }, 1.40);
+    tl.fromTo("#cf18", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1154, rotation: -54, duration: 3.1, ease: "power1.in" }, 1.00);
+    tl.fromTo("#cf19", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1207, rotation: 43, duration: 3.4, ease: "power1.in" }, 1.08);
+    tl.fromTo("#cf20", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1260, rotation: 140, duration: 2.2, ease: "power1.in" }, 1.16);
+    tl.fromTo("#cf21", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1313, rotation: 237, duration: 2.5, ease: "power1.in" }, 1.24);
+    tl.fromTo("#cf22", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1366, rotation: 334, duration: 2.8, ease: "power1.in" }, 1.32);
+    tl.fromTo("#cf23", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1419, rotation: -289, duration: 3.1, ease: "power1.in" }, 1.40);
+    tl.fromTo("#cf24", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1472, rotation: -192, duration: 3.4, ease: "power1.in" }, 1.00);
+    tl.fromTo("#cf25", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1525, rotation: -95, duration: 2.2, ease: "power1.in" }, 1.08);
+    tl.fromTo("#cf26", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1578, rotation: 2, duration: 2.5, ease: "power1.in" }, 1.16);
+    tl.fromTo("#cf27", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 931, rotation: 99, duration: 2.8, ease: "power1.in" }, 1.24);
+    tl.fromTo("#cf28", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 984, rotation: 196, duration: 3.1, ease: "power1.in" }, 1.32);
+    tl.fromTo("#cf29", { opacity: 1, y: 0, rotation: 0 }, { opacity: 1, y: 1037, rotation: 293, duration: 3.4, ease: "power1.in" }, 1.40);
+    tl.to("#pr", { y: -120, duration: 0.3, ease: "power2.out" }, 4.9);
+    tl.fromTo("#cab", { opacity: 0, y: 40 }, { opacity: 1, y: -40, duration: 0.3, ease: "power3.out" }, 5.0);
+    window.__timelines["premio"] = tl;
+  </script>
+</template>

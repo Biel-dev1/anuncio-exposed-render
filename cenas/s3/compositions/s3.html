@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; }
+    .tile { position: absolute; border-radius: 10px; background: linear-gradient(160deg,#4a3d22 0%,#2a2214 60%,#1a150c 100%); border: 2px solid rgba(243,215,122,.45); box-shadow: inset 0 2px 0 rgba(255,240,190,.25); }
+    .tf { position: absolute; inset: -2px; border-radius: 10px; background: #0d0b07; border: 2px solid rgba(212,175,55,.25); color: #f3d77a; font-weight: 900; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .tf { font-size: 40px; }
+    .card { position: absolute; left: 140px; width: 800px; height: 330px; border-radius: 40px; background: linear-gradient(160deg,#2c2519,#120f0a); border: 3px solid #c9a646; box-shadow: 0 0 60px rgba(212,175,55,.3); display: flex; align-items: center; gap: 40px; padding: 0 50px; }
+    #s3-top { top: 270px; } #s3-bot { top: 700px; flex-direction: row-reverse; text-align: right; }
+    .av { width: 220px; height: 220px; border-radius: 50%; border: 8px solid #e2bd4c; box-shadow: 0 0 40px rgba(243,215,122,.6); background-size: cover; background-position: center; flex: none; }
+    .nm { font-weight: 900; font-size: 60px; color: #fff; line-height: 1; }
+    .sb { font-weight: 700; font-size: 32px; color: #f3d77a; margin-top: 14px; letter-spacing: .06em; }
+    .info { flex: 1; }
+    #s3-vs { position: absolute; left: 0; top: 570px; width: 1080px; text-align: center; font-weight: 900; font-size: 170px; line-height: 1; }
+    #s3-vs span { display: inline-block; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #4a3510) drop-shadow(0 0 30px rgba(243,215,122,.8)); }
+    #s3-rays { position: absolute; left: 140px; top: 255px; width: 800px; height: 800px; border-radius: 50%; background: repeating-conic-gradient(rgba(243,215,122,.55) 0 6deg, rgba(243,215,122,0) 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); opacity: 0; }
+    #s3-duel { position: absolute; inset: 0; }
+    #s3-game { position: absolute; inset: 0; opacity: 0; }
+    #s3-hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; align-items: center; gap: 30px; }
+    .mav { width: 110px; height: 110px; border-radius: 50%; border: 5px solid #e2bd4c; background-size: cover; background-position: center; }
+    #s3-hvs { font-weight: 900; font-size: 56px; color: #f3d77a; }
+    #s3-board { position: absolute; left: 240px; top: 450px; width: 600px; height: 600px; }
+    #s3-tap { position: absolute; left: 0; top: 0; width: 140px; height: 140px; border-radius: 50%; border: 6px solid #ff4d4d; box-shadow: 0 0 30px #ff2b2b; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-duel">
+      <div id="s3-rays"></div>
+      <div id="s3-top" class="card"><div class="av" style="background-image:url(assets/img/av_shark.jpg)"></div><div class="info"><div class="nm">FORASHARK</div><div class="sb">ADVERSÁRIO</div></div></div>
+      <div id="s3-bot" class="card"><div class="av" style="background-image:url(assets/img/av_dono.jpg)"></div><div class="info"><div class="nm">VOCÊ</div><div class="sb">PRONTO PRO DUELO</div></div></div>
+      <div id="s3-vs"><span id="s3-vst">VS</span></div>
+    </div>
+    <div id="s3-game">
+      <div id="s3-hdr"><div class="mav" style="background-image:url(assets/img/av_dono.jpg)"></div><div id="s3-hvs">VS</div><div class="mav" style="background-image:url(assets/img/av_shark.jpg)"></div></div>
+      <div id="s3-board">
+<div id="s3t0-0" class="tile" style="left:0px;top:0px;width:108px;height:108px"><div id="s3t0-0f" class="tf"></div></div>
+<div id="s3t0-1" class="tile" style="left:123px;top:0px;width:108px;height:108px"></div>
+<div id="s3t0-2" class="tile" style="left:246px;top:0px;width:108px;height:108px"><div id="s3t0-2f" class="tf"></div></div>
+<div id="s3t0-3" class="tile" style="left:369px;top:0px;width:108px;height:108px"></div>
+<div id="s3t0-4" class="tile" style="left:492px;top:0px;width:108px;height:108px"><div id="s3t0-4f" class="tf"></div></div>
+<div id="s3t1-0" class="tile" style="left:0px;top:123px;width:108px;height:108px"></div>
+<div id="s3t1-1" class="tile" style="left:123px;top:123px;width:108px;height:108px"></div>
+<div id="s3t1-2" class="tile" style="left:246px;top:123px;width:108px;height:108px"></div>
+<div id="s3t1-3" class="tile" style="left:369px;top:123px;width:108px;height:108px"><div id="s3t1-3f" class="tf">1</div></div>
+<div id="s3t1-4" class="tile" style="left:492px;top:123px;width:108px;height:108px"></div>
+<div id="s3t2-0" class="tile" style="left:0px;top:246px;width:108px;height:108px"><div id="s3t2-0f" class="tf"></div></div>
+<div id="s3t2-1" class="tile" style="left:123px;top:246px;width:108px;height:108px"></div>
+<div id="s3t2-2" class="tile" style="left:246px;top:246px;width:108px;height:108px"></div>
+<div id="s3t2-3" class="tile" style="left:369px;top:246px;width:108px;height:108px"></div>
+<div id="s3t2-4" class="tile" style="left:492px;top:246px;width:108px;height:108px"></div>
+<div id="s3t3-0" class="tile" style="left:0px;top:369px;width:108px;height:108px"></div>
+<div id="s3t3-1" class="tile" style="left:123px;top:369px;width:108px;height:108px"><div id="s3t3-1f" class="tf">1</div></div>
+<div id="s3t3-2" class="tile" style="left:246px;top:369px;width:108px;height:108px"></div>
+<div id="s3t3-3" class="tile" style="left:369px;top:369px;width:108px;height:108px"></div>
+<div id="s3t3-4" class="tile" style="left:492px;top:369px;width:108px;height:108px"></div>
+<div id="s3t4-0" class="tile" style="left:0px;top:492px;width:108px;height:108px"></div>
+<div id="s3t4-1" class="tile" style="left:123px;top:492px;width:108px;height:108px"><div id="s3t4-1f" class="tf"></div></div>
+<div id="s3t4-2" class="tile" style="left:246px;top:492px;width:108px;height:108px"></div>
+<div id="s3t4-3" class="tile" style="left:369px;top:492px;width:108px;height:108px"></div>
+<div id="s3t4-4" class="tile" style="left:492px;top:492px;width:108px;height:108px"><div id="s3t4-4f" class="tf"></div></div>
+        <div id="s3-tap"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-top", { x: -900 }, { x: 0, duration: 0.4, ease: "power4.out" }, 0);
+    tl.fromTo("#s3-bot", { x: 900 }, { x: 0, duration: 0.4, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s3-vst", { scale: 4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.in" }, 0.73);
+    tl.fromTo("#s3-rays", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1.25, rotation: 40, duration: 0.6, ease: "power3.out" }, 0.95);
+    tl.to("#s3-rays", { opacity: 0.35, rotation: 90, duration: 1.6, ease: "none" }, 1.55);
+    tl.fromTo("#s3-duel", { x: 0 }, { keyframes: [{ x: -22, duration: 0.04 }, { x: 18, duration: 0.04 }, { x: -12, duration: 0.04 }, { x: 8, duration: 0.04 }, { x: 0, duration: 0.04 }] }, 0.95);
+    tl.fromTo("#s3-bot .av", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, 1.55);
+    tl.fromTo("#s3-top .av", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1 }, 2.2);
+    tl.to("#s3-duel", { opacity: 0, scale: 0.9, duration: 0.25, ease: "power2.in" }, 3.0);
+    tl.fromTo("#s3-game", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 3.15);
+    tl.fromTo("#s3t0-0f,#s3t1-3f,#s3t3-1f,#s3t4-4f,#s3t0-4f,#s3t2-0f,#s3t4-1f,#s3t0-2f", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)", stagger: 0.42 }, 3.35);
+    tl.fromTo("#s3-board", { scale: 1 }, { scale: 1.08, duration: 4, ease: "sine.inOut" }, 3.4);
+    tl.fromTo("#s3-tap", { opacity: 0, x: 360, y: 360, scale: 1.4 }, { opacity: 1, x: 236, y: 236, scale: 1, duration: 0.35, ease: "power2.out" }, 4.1);
+    tl.to("#s3-tap", { scale: 1.15, duration: 0.09, yoyo: true, repeat: 1 }, 4.45);
+    tl.to("#s3-tap", { opacity: 0, duration: 0.2 }, 4.9);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>
