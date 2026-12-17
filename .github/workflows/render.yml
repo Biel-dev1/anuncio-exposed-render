@@ -8,6 +8,7 @@ env:
 jobs:
   pedacos:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     strategy:
       fail-fast: true
       max-parallel: 20
@@ -16,7 +17,7 @@ jobs:
               "call 0 8", "call 1 8", "call 2 8", "call 3 8", "call 4 8", "call 5 8", "call 6 8", "call 7 8"]
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: FedericoCarboni/setup-ffmpeg@v3
       - run: mkdir -p saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }} ${{ matrix.job }}
       - id: n
         run: echo "nome=$(echo '${{ matrix.job }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
@@ -25,9 +26,10 @@ jobs:
   juntar:
     needs: pedacos
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: FedericoCarboni/setup-ffmpeg@v3
       - uses: actions/download-artifact@v4
         with: {pattern: "pedaco-*", path: saida, merge-multiple: true}
       - run: ls -la saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }} juntar $NCALL
