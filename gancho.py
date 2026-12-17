@@ -5,6 +5,7 @@ import subprocess, sys, os
 A = os.environ.get("ANEXOS", "/root/editor-video/pedidos/20261217-015903-953/anexos/")
 OUT = os.environ.get("SAIDA", "/root/editor-video/anuncio-exposed/")
 W = int(sys.argv[1]) if len(sys.argv) > 1 else 1080
+MODO = sys.argv[2:]          # vários PCs: "parte K" | "call I N" | "juntar N"  (vazio = faz tudo aqui)
 H = W * 16 // 9
 S = 1080                      # lado do quadrado intermediário
 START, MAX = 0.42, 0.80       # tamanho do quadro: começa em 25% da largura, para em 80%
@@ -25,6 +26,7 @@ def run(cmd):
 
 enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
 partes = []
+def dur(f): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 for i, (f, a, b, bipes) in enumerate(CLIPS):
     d = b - a
     vf = f"crop='min(iw,ih)':'min(iw,ih)',scale={S}:{S},setsar=1,fps=30"
@@ -34,7 +36,7 @@ for i, (f, a, b, bipes) in enumerate(CLIPS):
           f"[v][b]amix=inputs=2:normalize=0:duration=first[aout]")
     o = f"{OUT}p{i}.mp4"
     partes.append(o)
-    if os.path.exists(o): continue
+    if os.path.exists(o) or (MODO and MODO[:2] != ["parte", str(i)]): continue
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{d}", "-i", A + f, "-filter_complex", f"[0:v]{vf}[vout];{af}",
          "-map", "[vout]", "-map", "[aout]", *enc, o])
 
@@ -53,7 +55,18 @@ for k in range(TILES):
 lay += f"[{ant}][jogo]overlay=0:391[m];[m]setpts=PTS/{VEL},fps=30[vout];"
 vf = lay + f"[0:a]atempo={VEL},aresample=48000,aformat=channel_layouts=stereo[aout]"
 o = f"{OUT}pcall.mp4"
-run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]", *enc, o])
+if not MODO:
+    run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]", *enc, o])
+elif MODO[0] == "call":                       # um pedaço da call neste PC
+    i, n = int(MODO[1]), int(MODO[2]); D = dur(A + CALL); a = D * i / n
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{D / n:.3f}", "-i", A + CALL, "-filter_complex", vf,
+         "-map", "[vout]", "-map", "[aout]", *enc, f"{OUT}pcall-{i:02d}.mp4"])
+elif MODO[0] == "juntar":                     # junta os pedaços da call
+    n = int(MODO[1])
+    with open(OUT + "lcall.txt", "w") as fh:
+        fh.writelines(f"file '{OUT}pcall-{k:02d}.mp4'\n" for k in range(n))
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "lcall.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", o])
+if MODO and MODO[0] != "juntar": sys.exit(0)
 partes.append(o)
 
 with open(OUT + "lista.txt", "w") as fh:

@@ -1,14 +1,35 @@
-name: render
+name: render (varios PCs)
 on:
   workflow_dispatch:
     inputs:
-      largura: {description: "720 = prévia, 1080 = final", default: "720"}
+      largura: {description: "720 = previa, 1080 = final", default: "720"}
+env:
+  NCALL: 8
 jobs:
-  render:
+  pedacos:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        job: ["parte 0", "parte 1", "parte 2", "parte 3", "parte 4",
+              "call 0 8", "call 1 8", "call 2 8", "call 3 8", "call 4 8", "call 5 8", "call 6 8", "call 7 8"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }} ${{ matrix.job }}
+      - id: n
+        run: echo "nome=$(echo '${{ matrix.job }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "pedaco-${{ steps.n.outputs.nome }}", path: "saida/*.mp4", retention-days: 1}
+  juntar:
+    needs: pedacos
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: mkdir -p saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "pedaco-*", path: saida, merge-multiple: true}
+      - run: ls -la saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }} juntar $NCALL
       - uses: actions/upload-artifact@v4
-        with: {name: gancho, path: "saida/gancho-*.mp4"}
+        with: {name: gancho, path: "saida/gancho-*.mp4", retention-days: 3}
