@@ -74,9 +74,15 @@ with open(OUT + "lista.txt", "w") as fh:
     fh.writelines(f"file '{p}'\n" for p in partes[:-1])
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "lista.txt", "-c", "copy", OUT + "exposeds.mp4"])
 TE = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", OUT + "exposeds.mp4"]))
+# fade lento: a call aparece por cima (transparência) — xfade/acrossfade cortavam imagem e som
+TC, O = dur(partes[-1]), TE - FADE
 run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1], "-filter_complex",
-     f"[0:v][1:v]xfade=transition=fade:duration={FADE}:offset={TE - FADE:.3f}[vout];[0:a][1:a]acrossfade=d={FADE}[aout]",
-     "-map", "[vout]", "-map", "[aout]", *enc, OUT + "dentro.mp4"])
+     f"[0:v]tpad=stop_mode=clone:stop_duration={TC:.3f}[a];"
+     f"[1:v]format=yuva420p,fade=t=in:st=0:d={FADE}:alpha=1,setpts=PTS+{O:.3f}/TB[b];"
+     f"[a][b]overlay=eof_action=pass,format=yuv420p[vout];"
+     f"[0:a]afade=t=out:st={O:.3f}:d={FADE}[x];[1:a]afade=t=in:d={FADE},adelay={int(O * 1000)}:all=1[y];"
+     f"[x][y]amix=inputs=2:normalize=0:duration=longest[aout]",
+     "-map", "[vout]", "-map", "[aout]", "-t", f"{O + TC:.3f}", *enc, OUT + "dentro.mp4"])
 T = TE    # o quadro cresce durante os exposeds e para quando a call entra
 lado = f"trunc(({START}+({MAX}-{START})*min(1,t/{T:.2f}))*{W}/2)*2"
 fc = (f"color=black:s={W}x{H}:r=30[bg];"
