@@ -57,7 +57,7 @@ last = -9
 for _, t, _ in SFX:
     assert t - last >= 0.4, ("efeitos colados", t); last = t
 ain = ["-i", NAR] + [x for f, _, _ in SFX for x in ("-i", f"sfx/{f}.mp3")] + [x for f, ini, D, _ in clipaud for x in ("-ss", f"{ini}", "-t", f"{D:.3f}", "-i", f)]
-fc, lab = [], ["[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[nar]"], ["[nar]"]
+fc, lab = [], ["[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[nar]"]
 for i, (f, t, v) in enumerate(SFX):
     lab.append(f"[{i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int(t * 1000)}:all=1[s{i}]"); fc.append(f"[s{i}]")
 base = 1 + len(SFX)
