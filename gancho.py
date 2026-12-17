@@ -70,9 +70,11 @@ elif MODO[0] == "juntar":                     # junta os pedaços da call
 if MODO and MODO[0] != "juntar": sys.exit(0)
 partes.append(o)
 
-with open(OUT + "lista.txt", "w") as fh:
-    fh.writelines(f"file '{p}'\n" for p in partes[:-1])
-run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "lista.txt", "-c", "copy", OUT + "exposeds.mp4"])
+# junta os exposeds recodificando (o concat com -c copy no ffmpeg velho do GitHub cortava o som)
+ex = partes[:-1]
+ins = [x for f in ex for x in ("-i", f)]
+fc = "".join(f"[{k}:v][{k}:a]" for k in range(len(ex))) + f"concat=n={len(ex)}:v=1:a=1[vout][aout]"
+run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", *enc, OUT + "exposeds.mp4"])
 TE = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", OUT + "exposeds.mp4"]))
 # fade lento: a call aparece por cima (transparência) — xfade/acrossfade cortavam imagem e som
 TC, O = dur(partes[-1]), TE - FADE
