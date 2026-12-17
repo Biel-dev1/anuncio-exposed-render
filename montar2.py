@@ -49,15 +49,9 @@ for j, (_, _, D, t) in enumerate(clipaud):
 mix = ";".join(lab) + ";" + "[nar]" + "".join(fc) + f"amix=inputs={1 + len(fc)}:normalize=0:duration=longest,apad,atrim=0:{FIM_N}[a]"
 run(["ffmpeg", "-v", "error", "-y", *ain, "-filter_complex", mix, "-map", "[a]", "-ar", "48000", S + "narrada.wav"])
 
-# legenda só da parte narrada (palavras do Whisper, com correções)
-P = json.load(open(A + "narracao-palavras.json"))
-FIX = {"Rakudo": "hackudo", "18.": "18."}
-W = [[FIX.get(p["w"], p["w"]), p["s"], p["e"]] for p in P if p["w"] not in ("Ah,",)]
-json.dump(W, open(S + "words.json", "w"), ensure_ascii=False)
-CHAVE = {"hack,", "ADM", "some.", "limpo.", "dinheiro.", "tela", "X1", "x1", "mira,", "sense,", "time", "duo", "existe.", "Campo", "Minado?",
-         "duelo", "minas.", "servidor.", "dobro,", "cabeça", "moral.", "18."}
-os.environ["DESTAQUE"] = ",".join(str(i) for i, w in enumerate(W) if w[0] in CHAVE)
-run(["python3", "legendas.py", S + "narrada.mp4", S + "words.json", S + "narrada.wav", S + "narrada-leg.mp4", "0", "1490"])
+# sem legenda embaixo (o usuário pediu: brigava com os textos da tela) — só junta o som
+run(["ffmpeg", "-v", "error", "-y", "-i", S + "narrada.mp4", "-i", S + "narrada.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+     "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-t", f"{FIM_N}", S + "narrada-leg.mp4"])
 
 # junta gancho + parte narrada
 G = A + "gancho-1080.mp4"
