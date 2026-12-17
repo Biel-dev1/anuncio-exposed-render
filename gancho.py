@@ -56,11 +56,12 @@ lay += f"[{ant}][jogo]overlay=0:391[m];[m]setpts=PTS/{VEL},fps=30[vout];"
 vf = lay + f"[0:a]atempo={VEL},aresample=48000,aformat=channel_layouts=stereo[aout]"
 o = f"{OUT}pcall.mp4"
 if not MODO:
-    run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]", *enc, o])
+    run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]",
+         "-t", f"{dur(A + CALL) / VEL:.3f}", *enc, o])
 elif MODO[0] == "call":                       # um pedaço da call neste PC
     i, n = int(MODO[1]), int(MODO[2]); D = dur(A + CALL); a = D * i / n
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{D / n:.3f}", "-i", A + CALL, "-filter_complex", vf,
-         "-map", "[vout]", "-map", "[aout]", *enc, f"{OUT}pcall-{i:02d}.mp4"])
+         "-map", "[vout]", "-map", "[aout]", "-t", f"{D / n / VEL:.3f}", *enc, f"{OUT}pcall-{i:02d}.mp4"])
 elif MODO[0] == "juntar":                     # junta os pedaços da call
     n = int(MODO[1])
     with open(OUT + "lcall.txt", "w") as fh:
