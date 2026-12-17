@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .lt { display: inline-block; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    #r0 { top: 380px; font-size: 62px; } #r1 { top: 460px; font-size: 62px; }
+    .rw { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; transform: translateX(1100px); }
+    .x { position: absolute; left: 80px; top: 50%; width: 920px; height: 20px; margin-top: -10px; background: #ff3b30; border-radius: 10px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 26px rgba(255,59,48,.85); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6.7" data-width="1080" data-height="1920">
+      <div id="cam">
+<div id="bp0" class="bp" style="left:614px;top:823px;width:5.9px;height:5.9px;opacity:0.30"></div>
+<div id="bp1" class="bp" style="left:700px;top:308px;width:5.6px;height:5.6px;opacity:0.36"></div>
+<div id="bp2" class="bp" style="left:1056px;top:86px;width:7.3px;height:7.3px;opacity:0.50"></div>
+<div id="bp3" class="bp" style="left:722px;top:877px;width:6.4px;height:6.4px;opacity:0.53"></div>
+<div id="bp4" class="bp" style="left:1042px;top:1861px;width:6.1px;height:6.1px;opacity:0.22"></div>
+<div id="bp5" class="bp" style="left:999px;top:581px;width:4.8px;height:4.8px;opacity:0.65"></div>
+<div id="bp6" class="bp" style="left:473px;top:125px;width:5.9px;height:5.9px;opacity:0.62"></div>
+<div id="bp7" class="bp" style="left:449px;top:71px;width:5.5px;height:5.5px;opacity:0.61"></div>
+<div id="bp8" class="bp" style="left:909px;top:287px;width:5.8px;height:5.8px;opacity:0.39"></div>
+<div id="bp9" class="bp" style="left:827px;top:185px;width:3.8px;height:3.8px;opacity:0.60"></div>
+<div id="bp10" class="bp" style="left:451px;top:471px;width:4.4px;height:4.4px;opacity:0.51"></div>
+<div id="bp11" class="bp" style="left:494px;top:317px;width:6.2px;height:6.2px;opacity:0.61"></div>
+<div id="bp12" class="bp" style="left:381px;top:835px;width:3.0px;height:3.0px;opacity:0.56"></div>
+<div id="bp13" class="bp" style="left:103px;top:860px;width:5.9px;height:5.9px;opacity:0.40"></div>
+<div id="bp14" class="bp" style="left:271px;top:1009px;width:7.6px;height:7.6px;opacity:0.46"></div>
+<div id="bp15" class="bp" style="left:529px;top:886px;width:5.0px;height:5.0px;opacity:0.41"></div>
+<div id="bp16" class="bp" style="left:529px;top:318px;width:5.2px;height:5.2px;opacity:0.68"></div>
+<div id="bp17" class="bp" style="left:23px;top:1028px;width:3.3px;height:3.3px;opacity:0.25"></div>
+<div id="bp18" class="bp" style="left:1052px;top:931px;width:5.3px;height:5.3px;opacity:0.42"></div>
+<div id="bp19" class="bp" style="left:775px;top:1724px;width:6.5px;height:6.5px;opacity:0.41"></div>
+<div id="bp20" class="bp" style="left:180px;top:456px;width:6.1px;height:6.1px;opacity:0.54"></div>
+<div id="bp21" class="bp" style="left:883px;top:920px;width:7.0px;height:7.0px;opacity:0.68"></div>
+<div id="bp22" class="bp" style="left:767px;top:1706px;width:3.2px;height:3.2px;opacity:0.66"></div>
+<div id="bp23" class="bp" style="left:1041px;top:548px;width:6.4px;height:6.4px;opacity:0.27"></div>
+<div id="bp24" class="bp" style="left:220px;top:672px;width:3.4px;height:3.4px;opacity:0.30"></div>
+<div id="bp25" class="bp" style="left:1060px;top:1704px;width:5.3px;height:5.3px;opacity:0.57"></div>
+<div id="bp26" class="bp" style="left:460px;top:1275px;width:5.8px;height:5.8px;opacity:0.33"></div>
+<div id="bp27" class="bp" style="left:672px;top:402px;width:6.0px;height:6.0px;opacity:0.64"></div>
+<div id="bp28" class="bp" style="left:93px;top:813px;width:3.4px;height:3.4px;opacity:0.23"></div>
+<div id="bp29" class="bp" style="left:810px;top:1207px;width:4.4px;height:4.4px;opacity:0.55"></div>
+<div id="bp30" class="bp" style="left:294px;top:848px;width:4.7px;height:4.7px;opacity:0.56"></div>
+<div id="bp31" class="bp" style="left:516px;top:921px;width:6.4px;height:6.4px;opacity:0.56"></div>
+<div id="bp32" class="bp" style="left:845px;top:1852px;width:8.0px;height:8.0px;opacity:0.56"></div>
+<div id="bp33" class="bp" style="left:890px;top:31px;width:4.6px;height:4.6px;opacity:0.36"></div>
+<div id="g1" class="glow" style="left:-300px;top:150px"></div>
+<div id="g2" class="glow" style="left:480px;top:1000px"></div>
+      <div id="r0" class="ctr fino">um x1 onde você</div>
+      <div id="r1" class="ctr"><span class="gig" style="font-size:96px">NÃO PRECISA DE</span></div>
+      <div id="ri0" class="rw"><span class="gig" style="font-size:170px">MIRA</span><div id="rx0" class="x"></div></div>
+      <div id="ri1" class="rw"><span class="gig" style="font-size:170px">SENSE</span><div id="rx1" class="x"></div></div>
+      <div id="ri2" class="rw"><span class="gig" style="font-size:170px">TIME BOM</span><div id="rx2" class="x"></div></div>
+      <div id="ri3" class="rw"><span class="gig" style="font-size:120px">DUO QUE ENTREGA</span><div id="rx3" class="x"></div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 6.7, ease: "sine.inOut" }, 0);
+tl.fromTo("#bp0", { y: 0, x: 0 }, { y: -394, x: 26, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp1", { y: 0, x: 0 }, { y: -225, x: 36, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp2", { y: 0, x: 0 }, { y: -264, x: -17, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp3", { y: 0, x: 0 }, { y: -190, x: 21, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp4", { y: 0, x: 0 }, { y: -151, x: -29, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp5", { y: 0, x: 0 }, { y: -244, x: 4, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp6", { y: 0, x: 0 }, { y: -197, x: -22, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp7", { y: 0, x: 0 }, { y: -347, x: 3, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp8", { y: 0, x: 0 }, { y: -330, x: -31, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp9", { y: 0, x: 0 }, { y: -434, x: -5, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp10", { y: 0, x: 0 }, { y: -204, x: -30, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp11", { y: 0, x: 0 }, { y: -383, x: -2, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp12", { y: 0, x: 0 }, { y: -249, x: -14, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp13", { y: 0, x: 0 }, { y: -411, x: 14, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp14", { y: 0, x: 0 }, { y: -331, x: -35, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp15", { y: 0, x: 0 }, { y: -325, x: 3, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp16", { y: 0, x: 0 }, { y: -275, x: -37, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp17", { y: 0, x: 0 }, { y: -183, x: -4, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp18", { y: 0, x: 0 }, { y: -300, x: -4, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp19", { y: 0, x: 0 }, { y: -345, x: 33, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp20", { y: 0, x: 0 }, { y: -343, x: 7, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp21", { y: 0, x: 0 }, { y: -281, x: 29, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp22", { y: 0, x: 0 }, { y: -380, x: 37, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp23", { y: 0, x: 0 }, { y: -329, x: 34, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp24", { y: 0, x: 0 }, { y: -212, x: -32, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp25", { y: 0, x: 0 }, { y: -359, x: 2, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp26", { y: 0, x: 0 }, { y: -259, x: 10, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp27", { y: 0, x: 0 }, { y: -411, x: 12, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp28", { y: 0, x: 0 }, { y: -226, x: -3, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp29", { y: 0, x: 0 }, { y: -302, x: 1, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp30", { y: 0, x: 0 }, { y: -295, x: -4, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp31", { y: 0, x: 0 }, { y: -390, x: -8, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -170, x: 28, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -372, x: 9, duration: 6.7, ease: "none" }, 0);
+tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 6.7, ease: "sine.inOut" }, 0);
+tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 6.7, ease: "sine.inOut" }, 0);
+tl.fromTo("#r0", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.5);
+tl.fromTo("#r1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.1);
+tl.fromTo("#ri0", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 1.43);
+tl.fromTo("#rx0", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 2.00);
+tl.to("#ri0", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 2.39);
+tl.fromTo("#ri1", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 2.39);
+tl.fromTo("#rx1", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 2.96);
+tl.to("#ri1", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 3.49);
+tl.fromTo("#ri2", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 3.49);
+tl.fromTo("#rx2", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 4.06);
+tl.to("#ri2", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 4.81);
+tl.fromTo("#ri3", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 4.81);
+tl.fromTo("#rx3", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 5.38);
+      tl.to({}, { duration: 0.01 }, 6.69);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .lt { display: inline-block; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    #bgv { position: absolute; left: -140px; top: -140px; width: 1360px; height: 2200px; object-fit: cover; filter: blur(34px) brightness(.32) saturate(.6); }
+    #card { position: absolute; left: 110px; top: 420px; width: 860px; height: 860px; border-radius: 40px; overflow: hidden; border: 5px solid #d4af37; box-shadow: 0 30px 90px rgba(0,0,0,.85), 0 0 50px rgba(212,175,55,.35); }
+    #card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #adm { position: absolute; left: 640px; top: 1180px; padding: 16px 34px; border-radius: 22px; background: #5865f2; color: #fff; font-weight: 900; font-size: 56px; transform: rotate(6deg); }
+    #sm1 { top: 250px; font-size: 60px; } #sm2 { top: 330px; font-size: 150px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.24" data-width="1080" data-height="1920">
+      <div id="cam">
+
+      <video id="bgv" class="clip" src="assets/shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4" data-start="0" data-media-start="71.240" data-track-index="0" muted playsinline></video>
+      <div id="card"><video id="fv" class="clip" src="assets/shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4" data-start="0" data-media-start="71.240" data-track-index="1" muted playsinline></video></div>
+      <div id="adm">@ADM</div>
+      <div id="sm1" class="ctr fino">e o ADM...</div>
+      <div id="sm2" class="ctr"><span id="sml" class="gig"><span class="lt">S</span><span class="lt">O</span><span class="lt">M</span><span class="lt">E</span><span class="lt">.</span></span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 2.24, ease: "sine.inOut" }, 0);
+
+tl.fromTo("#card", { scale: 0.94 }, { scale: 1.02, duration: 9, ease: "sine.out" }, 0);
+tl.fromTo("#sm1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.6);
+{ const L = gsap.utils.toArray("#sml .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.58 + k * 0.25); tl.to(el, { opacity: 0.25, duration: 0.02 }, 1.58 + k * 0.25 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 1.58 + k * 0.25 + 0.1); }); }
+tl.to("#adm", { keyframes: [{ x: -12, opacity: .6, duration: .04 }, { x: 10, opacity: .2, duration: .04 }, { x: -6, opacity: .7, duration: .04 }, { x: 30, opacity: 0, filter: "blur(10px)", duration: .12 }] }, 1.58);
+      tl.to({}, { duration: 0.01 }, 2.2300000000000004);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

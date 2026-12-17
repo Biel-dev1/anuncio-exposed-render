@@ -1,0 +1,131 @@
+{
+ "lead": 0.4,
+ "cenas": [
+  {
+   "pasta": "00-abertura",
+   "nome": "abertura",
+   "ini": 0.0,
+   "fim": 4.3,
+   "transicao": null,
+   "lead": 0,
+   "dur": 4.3
+  },
+  {
+   "pasta": "01-hack",
+   "nome": "hack",
+   "ini": 4.3,
+   "fim": 6.9,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 3.0
+  },
+  {
+   "pasta": "02-some",
+   "nome": "some",
+   "ini": 6.9,
+   "fim": 8.74,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 2.24
+  },
+  {
+   "pasta": "03-limpo",
+   "nome": "limpo",
+   "ini": 8.74,
+   "fim": 14.2,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 5.86
+  },
+  {
+   "pasta": "04-dinheiro",
+   "nome": "dinheiro",
+   "ini": 14.2,
+   "fim": 16.9,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 3.1
+  },
+  {
+   "pasta": "05-discord",
+   "nome": "discord",
+   "ini": 16.9,
+   "fim": 22.8,
+   "transicao": "slideup",
+   "lead": 0.4,
+   "dur": 6.3
+  },
+  {
+   "pasta": "06-xis",
+   "nome": "xis",
+   "ini": 22.8,
+   "fim": 26.2,
+   "transicao": "fadeblack",
+   "lead": 0.4,
+   "dur": 3.8
+  },
+  {
+   "pasta": "07-riscos",
+   "nome": "riscos",
+   "ini": 26.2,
+   "fim": 32.5,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 6.7
+  },
+  {
+   "pasta": "08-existe",
+   "nome": "existe",
+   "ini": 32.5,
+   "fim": 35.6,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 3.5
+  },
+  {
+   "pasta": "09-lembra",
+   "nome": "lembra",
+   "ini": 35.6,
+   "fim": 39.4,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 4.2
+  },
+  {
+   "pasta": "10-vs",
+   "nome": "vs",
+   "ini": 39.4,
+   "fim": 45.6,
+   "transicao": null,
+   "lead": 0,
+   "dur": 6.2
+  },
+  {
+   "pasta": "11-cadeado",
+   "nome": "cadeado",
+   "ini": 45.6,
+   "fim": 52.48,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 7.28
+  },
+  {
+   "pasta": "12-vitoria",
+   "nome": "vitoria",
+   "ini": 52.48,
+   "fim": 59.16,
+   "transicao": "slideup",
+   "lead": 0.4,
+   "dur": 7.08
+  },
+  {
+   "pasta": "13-fim",
+   "nome": "fim",
+   "ini": 59.16,
+   "fim": 64.9,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 6.14
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .lt { display: inline-block; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    .mv { position: absolute; width: 540px; height: 640px; object-fit: cover; filter: grayscale(1) blur(6px) brightness(.38); }
+    #veu { position: absolute; inset: 0; background: radial-gradient(ellipse 700px 600px at 50% 46%, rgba(7,6,4,.35), rgba(7,6,4,.92)); }
+    #t1 { top: 700px; font-size: 64px; } #t2 { top: 800px; font-size: 128px; } #t3 { top: 940px; font-size: 128px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.3" data-width="1080" data-height="1920">
+      <div id="cam">
+
+      <video id="m0" class="clip mv" src="assets/dapazz027_2026-12-16-22-51-45_1797472305823.mp4" data-start="0" data-media-start="0.5" data-track-index="0" muted playsinline style="left:0px;top:0px"></video>
+      <video id="m1" class="clip mv" src="assets/org.hydra000_2026-12-16-22-52-01_1797472321519.mp4" data-start="0" data-media-start="0.2" data-track-index="1" muted playsinline style="left:540px;top:0px"></video>
+      <video id="m2" class="clip mv" src="assets/orgwolze__2026-12-16-22-52-15_1797472335007.mp4" data-start="0" data-media-start="0.3" data-track-index="2" muted playsinline style="left:0px;top:640px"></video>
+      <video id="m3" class="clip mv" src="assets/org_obscuro_2026-12-16-22-52-30_1797472350291.mp4" data-start="0" data-media-start="2.5" data-track-index="3" muted playsinline style="left:540px;top:640px"></video>
+      <video id="m4" class="clip mv" src="assets/shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4" data-start="0" data-media-start="5.0" data-track-index="4" muted playsinline style="left:270px;top:1280px"></video>
+      <div id="veu"></div>
+      <div id="t1" class="ctr fino">provavelmente você já</div>
+      <div id="t2" class="ctr"><span id="p1" class="gig"><span class="lt">P</span><span class="lt">A</span><span class="lt">S</span><span class="lt">S</span><span class="lt">O</span><span class="lt">U</span><span class="lt">&nbsp;</span><span class="lt">P</span><span class="lt">O</span><span class="lt">R</span></span></div>
+      <div id="t3" class="ctr"><span id="p2" class="gig"><span class="lt">E</span><span class="lt">S</span><span class="lt">S</span><span class="lt">A</span><span class="lt">.</span></span></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 4.3, ease: "sine.inOut" }, 0);
+
+tl.fromTo(".mv", { scale: 1.15 }, { scale: 1.0, duration: 4.5, ease: "sine.out" }, 0);
+tl.fromTo("#t1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.24);
+{ const L = gsap.utils.toArray("#p1 .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 2.9 + k * 0.35); tl.to(el, { opacity: 0.25, duration: 0.02 }, 2.9 + k * 0.35 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 2.9 + k * 0.35 + 0.1); }); }
+{ const L = gsap.utils.toArray("#p2 .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 3.44 + k * 0.25); tl.to(el, { opacity: 0.25, duration: 0.02 }, 3.44 + k * 0.25 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 3.44 + k * 0.25 + 0.1); }); }
+      tl.to({}, { duration: 0.01 }, 4.29);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

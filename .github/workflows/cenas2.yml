@@ -1,0 +1,22 @@
+name: cenas v2 (varios PCs)
+on: workflow_dispatch
+jobs:
+  cena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pasta: [00-abertura,01-hack,02-some,03-limpo,04-dinheiro,05-discord,06-xis,07-riscos,08-existe,09-lembra,10-vs,11-cadeado,12-vitoria,13-fim]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: ff
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        continue-on-error: true
+      - if: steps.ff.outcome == 'failure'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p saida && cd cenas2/${{ matrix.pasta }} && npx --yes hyperframes@0.10.22 render --output $GITHUB_WORKSPACE/saida/${{ matrix.pasta }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "v2-${{ matrix.pasta }}", path: saida/*.mp4, retention-days: 3}

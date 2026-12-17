@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .lt { display: inline-block; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    #lw { position: absolute; left: 249px; top: 480px; width: 582px; background: #c0c0c0; border: 4px solid #fff; border-right-color: #6c6c6c; border-bottom-color: #6c6c6c; box-shadow: 0 40px 100px rgba(0,0,0,.85); }
+    #lt { height: 46px; background: linear-gradient(90deg,#000a7a,#1084d0); color: #fff; font: 700 34px/46px Roboto, sans-serif; padding-left: 12px; }
+    #lb { height: 64px; display: flex; align-items: center; justify-content: center; } #lf { width: 46px; height: 46px; border-radius: 50%; background: #ffe100; border: 3px solid #000; }
+    #lg { position: relative; left: 10px; width: 558px; height: 558px; margin-bottom: 10px; }
+    .ot { position: absolute; width: 62px; height: 62px; background: #c0c0c0; border: 6px solid #fff; border-right-color: #7b7b7b; border-bottom-color: #7b7b7b; }
+    .of { position: absolute; inset: -6px; background: #bdbdbd; border: 1px solid #8a8a8a; color: #0000ff; font: 900 34px/62px Roboto, sans-serif; text-align: center; opacity: 0; }
+    #mina { position: absolute; left: 380px; top: 132px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #555, #000 60%); opacity: 0; }
+    #lm1 { top: 250px; font-size: 60px; } #lm2 { top: 330px; font-size: 120px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.2" data-width="1080" data-height="1920">
+      <div id="cam">
+<div id="bp0" class="bp" style="left:514px;top:1262px;width:6.3px;height:6.3px;opacity:0.27"></div>
+<div id="bp1" class="bp" style="left:305px;top:1556px;width:6.5px;height:6.5px;opacity:0.50"></div>
+<div id="bp2" class="bp" style="left:171px;top:845px;width:3.8px;height:3.8px;opacity:0.65"></div>
+<div id="bp3" class="bp" style="left:98px;top:1319px;width:4.7px;height:4.7px;opacity:0.40"></div>
+<div id="bp4" class="bp" style="left:83px;top:1757px;width:5.5px;height:5.5px;opacity:0.25"></div>
+<div id="bp5" class="bp" style="left:137px;top:813px;width:3.7px;height:3.7px;opacity:0.36"></div>
+<div id="bp6" class="bp" style="left:745px;top:99px;width:3.9px;height:3.9px;opacity:0.61"></div>
+<div id="bp7" class="bp" style="left:640px;top:915px;width:4.9px;height:4.9px;opacity:0.22"></div>
+<div id="bp8" class="bp" style="left:1035px;top:1274px;width:4.8px;height:4.8px;opacity:0.38"></div>
+<div id="bp9" class="bp" style="left:138px;top:451px;width:4.8px;height:4.8px;opacity:0.46"></div>
+<div id="bp10" class="bp" style="left:49px;top:1579px;width:5.2px;height:5.2px;opacity:0.46"></div>
+<div id="bp11" class="bp" style="left:424px;top:1482px;width:3.5px;height:3.5px;opacity:0.47"></div>
+<div id="bp12" class="bp" style="left:58px;top:531px;width:4.7px;height:4.7px;opacity:0.52"></div>
+<div id="bp13" class="bp" style="left:237px;top:541px;width:5.4px;height:5.4px;opacity:0.68"></div>
+<div id="bp14" class="bp" style="left:194px;top:1775px;width:4.8px;height:4.8px;opacity:0.29"></div>
+<div id="bp15" class="bp" style="left:27px;top:515px;width:6.9px;height:6.9px;opacity:0.37"></div>
+<div id="bp16" class="bp" style="left:62px;top:1189px;width:7.9px;height:7.9px;opacity:0.70"></div>
+<div id="bp17" class="bp" style="left:355px;top:1512px;width:7.2px;height:7.2px;opacity:0.52"></div>
+<div id="bp18" class="bp" style="left:516px;top:1204px;width:4.3px;height:4.3px;opacity:0.67"></div>
+<div id="bp19" class="bp" style="left:323px;top:1676px;width:4.4px;height:4.4px;opacity:0.67"></div>
+<div id="bp20" class="bp" style="left:753px;top:411px;width:4.4px;height:4.4px;opacity:0.33"></div>
+<div id="bp21" class="bp" style="left:157px;top:1702px;width:5.1px;height:5.1px;opacity:0.32"></div>
+<div id="bp22" class="bp" style="left:602px;top:1199px;width:7.6px;height:7.6px;opacity:0.68"></div>
+<div id="bp23" class="bp" style="left:632px;top:1730px;width:6.9px;height:6.9px;opacity:0.49"></div>
+<div id="bp24" class="bp" style="left:785px;top:1082px;width:3.1px;height:3.1px;opacity:0.56"></div>
+<div id="bp25" class="bp" style="left:953px;top:1748px;width:5.7px;height:5.7px;opacity:0.59"></div>
+<div id="bp26" class="bp" style="left:387px;top:599px;width:7.7px;height:7.7px;opacity:0.54"></div>
+<div id="bp27" class="bp" style="left:150px;top:1026px;width:6.5px;height:6.5px;opacity:0.40"></div>
+<div id="bp28" class="bp" style="left:357px;top:1316px;width:3.7px;height:3.7px;opacity:0.25"></div>
+<div id="bp29" class="bp" style="left:810px;top:1266px;width:7.7px;height:7.7px;opacity:0.38"></div>
+<div id="bp30" class="bp" style="left:481px;top:344px;width:6.3px;height:6.3px;opacity:0.37"></div>
+<div id="bp31" class="bp" style="left:1002px;top:15px;width:4.8px;height:4.8px;opacity:0.34"></div>
+<div id="bp32" class="bp" style="left:249px;top:1764px;width:5.5px;height:5.5px;opacity:0.55"></div>
+<div id="bp33" class="bp" style="left:651px;top:1618px;width:4.2px;height:4.2px;opacity:0.43"></div>
+<div id="g1" class="glow" style="left:-300px;top:150px"></div>
+<div id="g2" class="glow" style="left:480px;top:1000px"></div>
+      <div id="lm1" class="ctr fino">você lembra do</div>
+      <div id="lm2" class="ctr"><span id="lml" class="gig"><span class="lt">C</span><span class="lt">A</span><span class="lt">M</span><span class="lt">P</span><span class="lt">O</span><span class="lt">&nbsp;</span><span class="lt">M</span><span class="lt">I</span><span class="lt">N</span><span class="lt">A</span><span class="lt">D</span><span class="lt">O</span><span class="lt">?</span></span></div>
+      <div id="lw"><div id="lt">Campo Minado</div><div id="lb"><div id="lf"></div></div><div id="lg">
+<div id="lo0-0" class="ot" style="left:0px;top:0px"><div class="of">1</div></div>
+<div id="lo0-1" class="ot" style="left:62px;top:0px"><div class="of"></div></div>
+<div id="lo0-2" class="ot" style="left:124px;top:0px"><div class="of"></div></div>
+<div id="lo0-3" class="ot" style="left:186px;top:0px"><div class="of">1</div></div>
+<div id="lo0-4" class="ot" style="left:248px;top:0px"><div class="of"></div></div>
+<div id="lo0-5" class="ot" style="left:310px;top:0px"><div class="of"></div></div>
+<div id="lo0-6" class="ot" style="left:372px;top:0px"><div class="of">1</div></div>
+<div id="lo0-7" class="ot" style="left:434px;top:0px"><div class="of"></div></div>
+<div id="lo0-8" class="ot" style="left:496px;top:0px"><div class="of"></div></div>
+<div id="lo1-0" class="ot" style="left:0px;top:62px"><div class="of"></div></div>
+<div id="lo1-1" class="ot" style="left:62px;top:62px"><div class="of"></div></div>
+<div id="lo1-2" class="ot" style="left:124px;top:62px"><div class="of">1</div></div>
+<div id="lo1-3" class="ot" style="left:186px;top:62px"><div class="of"></div></div>
+<div id="lo1-4" class="ot" style="left:248px;top:62px"><div class="of"></div></div>
+<div id="lo1-5" class="ot" style="left:310px;top:62px"><div class="of">1</div></div>
+<div id="lo1-6" class="ot" style="left:372px;top:62px"><div class="of"></div></div>
+<div id="lo1-7" class="ot" style="left:434px;top:62px"><div class="of"></div></div>
+<div id="lo1-8" class="ot" style="left:496px;top:62px"><div class="of">1</div></div>
+<div id="lo2-0" class="ot" style="left:0px;top:124px"><div class="of"></div></div>
+<div id="lo2-1" class="ot" style="left:62px;top:124px"><div class="of">1</div></div>
+<div id="lo2-2" class="ot" style="left:124px;top:124px"><div class="of"></div></div>
+<div id="lo2-3" class="ot" style="left:186px;top:124px"><div class="of"></div></div>
+<div id="lo2-4" class="ot" style="left:248px;top:124px"><div class="of">1</div></div>
+<div id="lo2-5" class="ot" style="left:310px;top:124px"><div class="of"></div></div>
+<div id="lo2-6" class="ot" style="left:372px;top:124px"><div class="of"></div></div>
+<div id="lo2-7" class="ot" style="left:434px;top:124px"><div class="of">1</div></div>
+<div id="lo2-8" class="ot" style="left:496px;top:124px"><div class="of"></div></div>
+<div id="lo3-0" class="ot" style="left:0px;top:186px"><div class="of">1</div></div>
+<div id="lo3-1" class="ot" style="left:62px;top:186px"><div class="of"></div></div>
+<div id="lo3-2" class="ot" style="left:124px;top:186px"><div class="of"></div></div>
+<div id="lo3-3" class="ot" style="left:186px;top:186px"><div class="of">1</div></div>
+<div id="lo3-4" class="ot" style="left:248px;top:186px"><div class="of"></div></div>
+<div id="lo3-5" class="ot" style="left:310px;top:186px"><div class="of"></div></div>
+<div id="lo3-6" class="ot" style="left:372px;top:186px"><div class="of">1</div></div>
+<div id="lo3-7" class="ot" style="left:434px;top:186px"><div class="of"></div></div>
+<div id="lo3-8" class="ot" style="left:496px;top:186px"><div class="of"></div></div>
+<div id="lo4-0" class="ot" style="left:0px;top:248px"><div class="of"></div></div>
+<div id="lo4-1" class="ot" style="left:62px;top:248px"><div class="of"></div></div>
+<div id="lo4-2" class="ot" style="left:124px;top:248px"><div class="of">1</div></div>
+<div id="lo4-3" class="ot" style="left:186px;top:248px"><div class="of"></div></div>
+<div id="lo4-4" class="ot" style="left:248px;top:248px"><div class="of"></div></div>
+<div id="lo4-5" class="ot" style="left:310px;top:248px"><div class="of">1</div></div>
+<div id="lo4-6" class="ot" style="left:372px;top:248px"><div class="of"></div></div>
+<div id="lo4-7" class="ot" style="left:434px;top:248px"><div class="of"></div></div>
+<div id="lo4-8" class="ot" style="left:496px;top:248px"><div class="of">1</div></div>
+<div id="lo5-0" class="ot" style="left:0px;top:310px"><div class="of"></div></div>
+<div id="lo5-1" class="ot" style="left:62px;top:310px"><div class="of">1</div></div>
+<div id="lo5-2" class="ot" style="left:124px;top:310px"><div class="of"></div></div>
+<div id="lo5-3" class="ot" style="left:186px;top:310px"><div class="of"></div></div>
+<div id="lo5-4" class="ot" style="left:248px;top:310px"><div class="of">1</div></div>
+<div id="lo5-5" class="ot" style="left:310px;top:310px"><div class="of"></div></div>
+<div id="lo5-6" class="ot" style="left:372px;top:310px"><div class="of"></div></div>
+<div id="lo5-7" class="ot" style="left:434px;top:310px"><div class="of">1</div></div>
+<div id="lo5-8" class="ot" style="left:496px;top:310px"><div class="of"></div></div>
+<div id="lo6-0" class="ot" style="left:0px;top:372px"><div class="of">1</div></div>
+<div id="lo6-1" class="ot" style="left:62px;top:372px"><div class="of"></div></div>
+<div id="lo6-2" class="ot" style="left:124px;top:372px"><div class="of"></div></div>
+<div id="lo6-3" class="ot" style="left:186px;top:372px"><div class="of">1</div></div>
+<div id="lo6-4" class="ot" style="left:248px;top:372px"><div class="of"></div></div>
+<div id="lo6-5" class="ot" style="left:310px;top:372px"><div class="of"></div></div>
+<div id="lo6-6" class="ot" style="left:372px;top:372px"><div class="of">1</div></div>
+<div id="lo6-7" class="ot" style="left:434px;top:372px"><div class="of"></div></div>
+<div id="lo6-8" class="ot" style="left:496px;top:372px"><div class="of"></div></div>
+<div id="lo7-0" class="ot" style="left:0px;top:434px"><div class="of"></div></div>
+<div id="lo7-1" class="ot" style="left:62px;top:434px"><div class="of"></div></div>
+<div id="lo7-2" class="ot" style="left:124px;top:434px"><div class="of">1</div></div>
+<div id="lo7-3" class="ot" style="left:186px;top:434px"><div class="of"></div></div>
+<div id="lo7-4" class="ot" style="left:248px;top:434px"><div class="of"></div></div>
+<div id="lo7-5" class="ot" style="left:310px;top:434px"><div class="of">1</div></div>
+<div id="lo7-6" class="ot" style="left:372px;top:434px"><div class="of"></div></div>
+<div id="lo7-7" class="ot" style="left:434px;top:434px"><div class="of"></div></div>
+<div id="lo7-8" class="ot" style="left:496px;top:434px"><div class="of">1</div></div>
+<div id="lo8-0" class="ot" style="left:0px;top:496px"><div class="of"></div></div>
+<div id="lo8-1" class="ot" style="left:62px;top:496px"><div class="of">1</div></div>
+<div id="lo8-2" class="ot" style="left:124px;top:496px"><div class="of"></div></div>
+<div id="lo8-3" class="ot" style="left:186px;top:496px"><div class="of"></div></div>
+<div id="lo8-4" class="ot" style="left:248px;top:496px"><div class="of">1</div></div>
+<div id="lo8-5" class="ot" style="left:310px;top:496px"><div class="of"></div></div>
+<div id="lo8-6" class="ot" style="left:372px;top:496px"><div class="of"></div></div>
+<div id="lo8-7" class="ot" style="left:434px;top:496px"><div class="of">1</div></div>
+<div id="lo8-8" class="ot" style="left:496px;top:496px"><div class="of"></div></div>
+        <div id="mina"></div>
+      </div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 4.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#bp0", { y: 0, x: 0 }, { y: -153, x: -10, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp1", { y: 0, x: 0 }, { y: -317, x: 13, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp2", { y: 0, x: 0 }, { y: -168, x: 26, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp3", { y: 0, x: 0 }, { y: -403, x: -39, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp4", { y: 0, x: 0 }, { y: -446, x: 36, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp5", { y: 0, x: 0 }, { y: -336, x: -27, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp6", { y: 0, x: 0 }, { y: -270, x: -6, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp7", { y: 0, x: 0 }, { y: -368, x: 37, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp8", { y: 0, x: 0 }, { y: -357, x: 14, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp9", { y: 0, x: 0 }, { y: -393, x: 0, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp10", { y: 0, x: 0 }, { y: -217, x: -6, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp11", { y: 0, x: 0 }, { y: -203, x: 16, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp12", { y: 0, x: 0 }, { y: -166, x: -3, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp13", { y: 0, x: 0 }, { y: -294, x: 36, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp14", { y: 0, x: 0 }, { y: -375, x: 33, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp15", { y: 0, x: 0 }, { y: -222, x: -39, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp16", { y: 0, x: 0 }, { y: -301, x: -38, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp17", { y: 0, x: 0 }, { y: -219, x: 2, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp18", { y: 0, x: 0 }, { y: -418, x: -27, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp19", { y: 0, x: 0 }, { y: -305, x: 16, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp20", { y: 0, x: 0 }, { y: -355, x: 16, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp21", { y: 0, x: 0 }, { y: -281, x: 38, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp22", { y: 0, x: 0 }, { y: -378, x: -7, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp23", { y: 0, x: 0 }, { y: -254, x: -11, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp24", { y: 0, x: 0 }, { y: -421, x: 24, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp25", { y: 0, x: 0 }, { y: -264, x: -32, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp26", { y: 0, x: 0 }, { y: -312, x: 10, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp27", { y: 0, x: 0 }, { y: -224, x: -7, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp28", { y: 0, x: 0 }, { y: -244, x: 16, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp29", { y: 0, x: 0 }, { y: -159, x: -1, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp30", { y: 0, x: 0 }, { y: -222, x: -14, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp31", { y: 0, x: 0 }, { y: -210, x: -5, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -199, x: -3, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -406, x: 27, duration: 4.2, ease: "none" }, 0);
+tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 4.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 4.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#lw", { scale: 0.5, opacity: 0, rotation: -5, filter: "blur(12px)" }, { scale: 1, opacity: 1, rotation: 0, filter: "blur(0px)", duration: 0.45, ease: "back.out(1.6)" }, 1.6);
+tl.to("#lw", { scale: 1.1, duration: 2.4, ease: "sine.inOut" }, 2.0);
+tl.fromTo("#lm1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.6);
+tl.fromTo("#lo4-4 .of,#lo4-5 .of,#lo3-4 .of,#lo5-4 .of,#lo4-3 .of,#lo3-3 .of,#lo5-5 .of,#lo3-5 .of,#lo5-3 .of,#lo2-4 .of,#lo6-4 .of", { opacity: 0 }, { opacity: 1, duration: 0.04, stagger: 0.08 }, 2.2);
+{ const L = gsap.utils.toArray("#lml .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 3.2 + k * 0.4); tl.to(el, { opacity: 0.25, duration: 0.02 }, 3.2 + k * 0.4 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 3.2 + k * 0.4 + 0.1); }); }
+tl.fromTo("#lo2-6", { background: "#c0c0c0" }, { background: "#ff2b2b", duration: 0.05 }, 3.75);
+tl.fromTo("#mina", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.2, duration: 0.12, ease: "back.out(3)" }, 3.75);
+tl.fromTo("#lw", { x: 0 }, { keyframes: [{ x: -16, duration: .04 }, { x: 14, duration: .04 }, { x: -8, duration: .04 }, { x: 0, duration: .04 }] }, 3.8);
+      tl.to({}, { duration: 0.01 }, 4.19);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
