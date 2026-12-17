@@ -10,15 +10,17 @@ H = W * 16 // 9
 S = 1080                      # lado do quadrado intermediário
 START, MAX = 0.42, 0.80       # tamanho do quadro: começa em 25% da largura, para em 80%
 # (arquivo, início, fim, [trechos com bipe, relativos ao início do arquivo])
-CLIPS = [   # corte seco logo depois de "exposed"; só o 1º fica completo ("Exposed na Org [bipe]")
-    ("dapazz027_2026-12-16-22-51-45_1797472305823.mp4", 0.85, 2.88, [(1.94, 2.80)]),
-    ("org.hydra000_2026-12-16-22-52-01_1797472321519.mp4", 0.00, 0.76, []),
-    ("orgwolze__2026-12-16-22-52-15_1797472335007.mp4", 0.00, 1.08, []),
-    ("org_obscuro_2026-12-16-22-52-30_1797472350291.mp4", 0.55, 1.19, []),
-    ("shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4", 0.00, 3.34, []),   # "...tô pensando em expor"
+CLIPS = [   # igual à v3 (usuário preferiu a v3 aos cortes secos)
+    ("dapazz027_2026-12-16-22-51-45_1797472305823.mp4", 0.00, 3.48, [(1.97, 2.77)]),
+    ("org.hydra000_2026-12-16-22-52-01_1797472321519.mp4", 0.07, 1.60, [(1.05, 1.52)]),
+    ("orgwolze__2026-12-16-22-52-15_1797472335007.mp4", 0.00, 5.00, [(1.62, 2.02), (3.50, 3.84)]),
+    ("org_obscuro_2026-12-16-22-52-30_1797472350291.mp4", 0.36, 2.05, [(1.44, 2.00)]),
+    ("shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4", 0.00, 4.30, []),
 ]
 CALL = "Screen_Recording_20261216_225811_YouTube.mp4"
 CALL_X, VEL = 230, 1.3
+CALL_FIM = 31.05
+CALL_INI = 21.20 - 1.2 * VEL     # começa antes: durante o fade de imagem a fala "Aí na segunda" ainda não entrou   # trecho da call: "aí na segunda o cara não dá um capa" ... "foi a única roubada"
 
 def run(cmd):
     print(" ".join(cmd[:6]), "...", flush=True)
@@ -56,10 +58,11 @@ lay += f"[{ant}][jogo]overlay=0:391[m];[m]setpts=PTS/{VEL},fps=30[vout];"
 vf = lay + f"[0:a]atempo={VEL},aresample=48000,aformat=channel_layouts=stereo[aout]"
 o = f"{OUT}pcall.mp4"
 if not MODO:
-    run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]",
-         "-t", f"{dur(A + CALL) / VEL:.3f}", *enc, o])
+    CF = CALL_FIM or dur(A + CALL)
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{CALL_INI}", "-t", f"{CF - CALL_INI:.3f}", "-i", A + CALL, "-filter_complex", vf,
+         "-map", "[vout]", "-map", "[aout]", "-t", f"{(CF - CALL_INI) / VEL:.3f}", *enc, o])
 elif MODO[0] == "call":                       # um pedaço da call neste PC
-    i, n = int(MODO[1]), int(MODO[2]); D = dur(A + CALL); a = D * i / n
+    i, n = int(MODO[1]), int(MODO[2]); D = (CALL_FIM or dur(A + CALL)) - CALL_INI; a = CALL_INI + D * i / n
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{D / n:.3f}", "-i", A + CALL, "-filter_complex", vf,
          "-map", "[vout]", "-map", "[aout]", "-t", f"{D / n / VEL:.3f}", *enc, f"{OUT}pcall-{i:02d}.mp4"])
 elif MODO[0] == "juntar":                     # junta os pedaços da call
@@ -82,7 +85,7 @@ run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1]
      f"[0:v]tpad=stop_mode=clone:stop_duration={TC:.3f}[a];"
      f"[1:v]format=yuva420p,fade=t=in:st=0:d={FADE}:alpha=1,setpts=PTS+{O:.3f}/TB[b];"
      f"[a][b]overlay=eof_action=pass,format=yuv420p[vout];"
-     f"[0:a]afade=t=out:st={O:.3f}:d={FADE},apad[x];[1:a]afade=t=in:d={FADE},adelay={int(O * 1000)}:all=1[y];"
+     f"[0:a]afade=t=out:st={TE - 0.25:.3f}:d=0.25,apad[x];[1:a]volume='if(lt(t,{FADE - 0.25}),0,1)':eval=frame,afade=t=in:st={FADE - 0.25}:d=0.25,adelay={int(O * 1000)}:all=1[y];"
      f"[y][x]amix=inputs=2:normalize=0:duration=first[aout]",   # apad: ffmpeg velho do GitHub deixava buraco
      "-map", "[vout]", "-map", "[aout]", "-t", f"{O + TC:.3f}", *enc, OUT + "dentro.mp4"])
 T = TE    # o quadro cresce durante os exposeds e para quando a call entra
