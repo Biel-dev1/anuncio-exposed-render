@@ -312,7 +312,7 @@ cena("vitoria", """    .tb { position: absolute; left: 240px; top: 420px; width:
     .lk { position: absolute; opacity: .9; filter: drop-shadow(0 0 14px rgba(243,215,122,.9)); }
     #mao { position: absolute; left: 820px; top: 1000px; width: 130px; height: 130px; border-radius: 50%; border: 6px solid #ff5a4a; background: url(assets/img/av_shark.jpg) center/cover; box-shadow: 0 0 40px rgba(255,90,74,.7); opacity: 0; }
     #boom { position: absolute; left: 663px; top: 474px; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffb020 35%, #ff3b30 65%, rgba(255,59,48,0) 72%); opacity: 0; }
-    #vit { top: 150px; font-size: 150px; } #wl .lt { opacity: 0; }
+    #vit { top: 150px; font-size: 150px; opacity: 0; }
     .cf { position: absolute; width: 18px; height: 30px; border-radius: 4px; }""",
 f"""      {seu}
       <div id="boom"></div>
@@ -329,7 +329,7 @@ tl.fromTo("#boom", {{ opacity: 1, scale: 0.2 }}, {{ opacity: 0, scale: 5, durati
 tl.to("#mao", {{ opacity: 0, scale: 0.3, rotation: 90, duration: 0.3 }}, {T("vitoria", 54.35)});
 {tremer("#seu", T("vitoria", 54.32), 24)}
 tl.to("#seu", {{ opacity: 0.18, scale: 0.9, filter: "blur(6px)", duration: 0.35 }}, {T("vitoria", 54.75)});
-{pisca("wl", T("vitoria", 54.4), d=0.3)}
+tl.fromTo("#vit", {{ opacity: 0, scale: 2, filter: "blur(14px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.in" }}, {T("vitoria", 54.38)});
 """ + "\n".join(f'tl.fromTo("#cf{i}", {{ y: 0, rotation: 0 }}, {{ y: {1000 + (i*53)%800}, rotation: {(i*97)%720 - 360}, duration: {2.4 + (i%5)*0.3:.1f}, ease: "power1.in" }}, {T("vitoria", 55.14) + (i%6)*0.07:.2f});' for i in range(30)))
 
 # 14 fim
