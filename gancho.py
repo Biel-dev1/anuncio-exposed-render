@@ -90,9 +90,19 @@ run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1]
      "-map", "[vout]", "-map", "[aout]", "-t", f"{O + TC:.3f}", *enc, OUT + "dentro.mp4"])
 T = TE    # o quadro cresce durante os exposeds e para quando a call entra
 lado = f"trunc(({START}+({MAX}-{START})*min(1,t/{T:.2f}))*{W}/2)*2"
+# final dramático (estilo do vídeo de referência do Green): reverb longo no último "viado", jogo corta seco,
+# imagem congela em preto e branco enquanto o eco morre
+PAL0, PAL1, CAUDA = 30.60, 30.92, 2.0           # "viado" na gravação da call (s)
+TV0, TV1 = O + (PAL0 - CALL_INI) / VEL, O + (PAL1 - CALL_INI) / VEL
+ECO = ("aecho=1:1:37|61|89|113|149|181|223|271|331|401|487|593|719|877|1050|1250|1480|1750:"
+       "0.62|0.58|0.55|0.5|0.46|0.42|0.38|0.33|0.29|0.25|0.21|0.18|0.15|0.12|0.09|0.065|0.045|0.03")
 fc = (f"color=black:s={W}x{H}:r=30[bg];"
-      f"[0:v]scale=w='{lado}':h='{lado}':eval=frame[q];"
-      f"[bg][q]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1:eval=frame[vout]")
-run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-filter_complex", fc, "-map", "[vout]", "-map", "0:a",
-     *enc, OUT + f"gancho-{W}.mp4"])
+      f"[0:v]trim=end={TV1:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={CAUDA},"
+      f"hue=s='if(gte(t,{TV1:.3f}),0,1)',scale=w='{lado}':h='{lado}':eval=frame[q];"
+      f"[bg][q]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1:eval=frame[vout];"
+      f"[0:a]asplit[a][b];[a]atrim=0:{TV1:.3f},afade=t=out:st={TV1 - 0.04:.3f}:d=0.04,apad=pad_dur={CAUDA}[m];"
+      f"[b]atrim={TV0:.3f}:{TV1:.3f},asetpts=PTS-STARTPTS,apad=pad_dur={CAUDA},{ECO},lowpass=f=6000,highpass=f=150,"
+      f"volume=0.55,adelay={int(TV0 * 1000)}:all=1[w];[m][w]amix=inputs=2:normalize=0:duration=first[aout]")
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
+     "-t", f"{TV1 + CAUDA:.3f}", *enc, OUT + f"gancho-{W}.mp4"])
 print("pronto:", OUT + f"gancho-{W}.mp4", "| exposeds:", round(T, 2), "s")
