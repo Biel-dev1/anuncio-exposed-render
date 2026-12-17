@@ -19,7 +19,7 @@ CLIPS = [   # igual à v3 (usuário preferiu a v3 aos cortes secos)
 ]
 CALL = "Screen_Recording_20261216_225811_YouTube.mp4"
 CALL_X, VEL = 230, 1.3
-CALL_FIM = 31.05
+CALL_FIM = 31.05 + 2.0 * 1.3   # a imagem da call continua durante o eco do "viado" (o som corta no viado)
 CALL_INI = 21.20 - 1.2 * VEL     # começa antes: durante o fade de imagem a fala "Aí na segunda" ainda não entrou   # trecho da call: "aí na segunda o cara não dá um capa" ... "foi a única roubada"
 
 def run(cmd):
@@ -91,22 +91,18 @@ run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1]
 T = TE    # o quadro cresce durante os exposeds e para quando a call entra
 lado = f"trunc(({START}+({MAX}-{START})*min(1,t/{T:.2f}))*{W}/2)*2"
 # final dramático (estilo do vídeo de referência do Green): reverb longo no último "viado", jogo corta seco,
-# imagem congela em preto e branco enquanto o eco morre
+# imagem segue e fica preto e branco enquanto o eco morre (usuário não quis congelar)
 PAL0, PAL1, CAUDA = 30.60, 30.92, 2.0           # "viado" na gravação da call (s)
 TV0, TV1 = O + (PAL0 - CALL_INI) / VEL, O + (PAL1 - CALL_INI) / VEL
 TF = O + (29.50 - CALL_INI) / VEL                # congela no último quadro de jogo (29,6 s em diante é a vinheta do FF)
 ECO = ("aecho=1:1:37|61|89|113|149|181|223|271|331|401|487|593|719|877|1050|1250|1480|1750:"
        "0.62|0.58|0.55|0.5|0.46|0.42|0.38|0.33|0.29|0.25|0.21|0.18|0.15|0.12|0.09|0.065|0.045|0.03")
 fc = (f"color=black:s={W}x{H}:r=30[bg];"
-      f"[0:v]trim=end={TF:.3f},setpts=PTS-STARTPTS,fps=30[v1];[1:v]fps=30,format=yuv420p,setsar=1[v2];[v1][v2]concat=n=2:v=1:a=0,"
-      f"hue=s='if(gte(t,{TV1:.3f}),0,1)',scale=w='{lado}':h='{lado}':eval=frame[q];"
+      f"[0:v]hue=s='if(gte(t,{TV1:.3f}),0,1)',scale=w='{lado}':h='{lado}':eval=frame[q];"
       f"[bg][q]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1:eval=frame[vout];"
       f"[0:a]asplit[a][b];[a]atrim=0:{TV1:.3f},afade=t=out:st={TV1 - 0.04:.3f}:d=0.04,apad=pad_dur={CAUDA}[m];"
       f"[b]atrim={TV0:.3f}:{TV1:.3f},asetpts=PTS-STARTPTS,apad=pad_dur={CAUDA},{ECO},lowpass=f=6000,highpass=f=150,"
       f"volume=0.55,adelay={int(TV0 * 1000)}:all=1[w];[m][w]amix=inputs=2:normalize=0:duration=first[aout]")
-# quadro congelado como imagem (o tpad do ffmpeg 7 do GitHub não congelava)
-run(["ffmpeg", "-v", "error", "-y", "-ss", f"{TF - 0.05:.3f}", "-i", OUT + "dentro.mp4", "-frames:v", "1", OUT + "congela.png"])
-run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-loop", "1", "-framerate", "30", "-t", f"{TV1 - TF + CAUDA + 0.2:.3f}",
-     "-i", OUT + "congela.png", "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
      "-t", f"{TV1 + CAUDA:.3f}", *enc, OUT + f"gancho-{W}.mp4"])
 print("pronto:", OUT + f"gancho-{W}.mp4", "| exposeds:", round(T, 2), "s")
