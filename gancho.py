@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Gancho do anúncio: exposeds num quadro que cresce no centro + call em 1.3x no tamanho máximo.
+Uso: python3 gancho.py [largura_saida]   (padrão 1080; prévia rápida: 720)"""
+import subprocess, sys, os
+A = os.environ.get("ANEXOS", "/root/editor-video/pedidos/20261217-015903-953/anexos/")
+OUT = os.environ.get("SAIDA", "/root/editor-video/anuncio-exposed/")
+W = int(sys.argv[1]) if len(sys.argv) > 1 else 1080
+H = W * 16 // 9
+S = 1080                      # lado do quadrado intermediário
+START, MAX = 0.42, 0.80       # tamanho do quadro: começa em 25% da largura, para em 80%
+# (arquivo, início, fim, [trechos com bipe, relativos ao início do arquivo])
+CLIPS = [
+    ("dapazz027_2026-12-16-22-51-45_1797472305823.mp4", 0.00, 3.48, [(1.97, 2.77)]),
+    ("org.hydra000_2026-12-16-22-52-01_1797472321519.mp4", 0.07, 1.60, [(1.05, 1.52)]),
+    ("orgwolze__2026-12-16-22-52-15_1797472335007.mp4", 0.00, 5.00, [(1.62, 2.02), (3.50, 3.84)]),
+    ("org_obscuro_2026-12-16-22-52-30_1797472350291.mp4", 0.36, 2.05, [(1.44, 2.00)]),
+    ("shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4", 0.00, 4.30, []),
+]
+CALL = "Screen_Recording_20261216_225811_YouTube.mp4"
+CALL_X, VEL = 230, 1.3
+
+def run(cmd):
+    print(" ".join(cmd[:6]), "...", flush=True)
+    subprocess.run(cmd, check=True)
+
+enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
+partes = []
+for i, (f, a, b, bipes) in enumerate(CLIPS):
+    d = b - a
+    vf = f"crop='min(iw,ih)':'min(iw,ih)',scale={S}:{S},setsar=1,fps=30"
+    mute = "+".join(f"between(t,{s - a:.2f},{e - a:.2f})" for s, e in bipes) or "0"
+    af = (f"[0:a]aresample=48000,aformat=channel_layouts=stereo,volume='if({mute},0,1)':eval=frame[v];"
+          f"sine=f=1000:sample_rate=48000:d={d:.2f},aformat=channel_layouts=stereo,volume='if({mute},0.30,0)':eval=frame[b];"
+          f"[v][b]amix=inputs=2:normalize=0:duration=first[aout]")
+    o = f"{OUT}p{i}.mp4"
+    partes.append(o)
+    if os.path.exists(o): continue
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-t", f"{d}", "-i", A + f, "-filter_complex", f"[0:v]{vf}[vout];{af}",
+         "-map", "[vout]", "-map", "[aout]", *enc, o])
+
+# call: recorte quadrado (canais + jogo), nome do servidor borrado, 1.3x, inteira
+FADE = 1.2
+TILES = 7                      # participantes da call na lista do Discord
+lay = f"color=0x111214:s={S}x{S}:r=30[bg];[0:v]setsar=1,split={TILES + 1}[g]" + "".join(f"[t{k}]" for k in range(TILES)) + ";"
+lay += "[g]crop=1480:640:582:222,scale=1080:-2[jogo];"
+for k in range(TILES):
+    lay += f"[t{k}]crop=120:32:314:{299 + 32 * k},scale=240:64[i{k}];"
+ant = "bg"
+for k in range(TILES):
+    x = (60 + 240 * k) if k < 4 else (180 + 240 * (k - 4))
+    y = 221 if k < 4 else 297
+    lay += f"[{ant}][i{k}]overlay={x}:{y}:shortest=1[l{k}];"; ant = f"l{k}"
+lay += f"[{ant}][jogo]overlay=0:391[m];[m]setpts=PTS/{VEL},fps=30[vout];"
+vf = lay + f"[0:a]atempo={VEL},aresample=48000,aformat=channel_layouts=stereo[aout]"
+o = f"{OUT}pcall.mp4"
+run(["ffmpeg", "-v", "error", "-y", "-i", A + CALL, "-filter_complex", vf, "-map", "[vout]", "-map", "[aout]", *enc, o])
+partes.append(o)
+
+with open(OUT + "lista.txt", "w") as fh:
+    fh.writelines(f"file '{p}'\n" for p in partes[:-1])
+run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "lista.txt", "-c", "copy", OUT + "exposeds.mp4"])
+TE = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", OUT + "exposeds.mp4"]))
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "exposeds.mp4", "-i", partes[-1], "-filter_complex",
+     f"[0:v][1:v]xfade=transition=fade:duration={FADE}:offset={TE - FADE:.3f}[vout];[0:a][1:a]acrossfade=d={FADE}[aout]",
+     "-map", "[vout]", "-map", "[aout]", *enc, OUT + "dentro.mp4"])
+T = TE    # o quadro cresce durante os exposeds e para quando a call entra
+lado = f"trunc(({START}+({MAX}-{START})*min(1,t/{T:.2f}))*{W}/2)*2"
+fc = (f"color=black:s={W}x{H}:r=30[bg];"
+      f"[0:v]scale=w='{lado}':h='{lado}':eval=frame[q];"
+      f"[bg][q]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1:eval=frame[vout]")
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-filter_complex", fc, "-map", "[vout]", "-map", "0:a",
+     *enc, OUT + f"gancho-{W}.mp4"])
+print("pronto:", OUT + f"gancho-{W}.mp4", "| exposeds:", round(T, 2), "s")

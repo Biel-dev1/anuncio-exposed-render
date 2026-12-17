@@ -1,0 +1,14 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      largura: {description: "720 = prévia, 1080 = final", default: "720"}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p saida && ANEXOS=$PWD/anexos/ SAIDA=$PWD/saida/ python3 gancho.py ${{ inputs.largura }}
+      - uses: actions/upload-artifact@v4
+        with: {name: gancho, path: "saida/gancho-*.mp4"}
