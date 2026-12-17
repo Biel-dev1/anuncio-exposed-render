@@ -1,0 +1,17 @@
+name: transcrever referencia (varios PCs)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        trecho: ["0 255", "250 505", "500 755", "750 1004"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper
+      - run: mkdir -p saida && set -- ${{ matrix.trecho }} && python3 transcrever.py ref/ref.* $1 medium $2
+      - id: n
+        run: echo "n=$(echo '${{ matrix.trecho }}' | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: "ref-${{ steps.n.outputs.n }}", path: saida/*.json, retention-days: 3}
