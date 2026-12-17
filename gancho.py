@@ -98,12 +98,15 @@ TF = O + (29.50 - CALL_INI) / VEL                # congela no último quadro de 
 ECO = ("aecho=1:1:37|61|89|113|149|181|223|271|331|401|487|593|719|877|1050|1250|1480|1750:"
        "0.62|0.58|0.55|0.5|0.46|0.42|0.38|0.33|0.29|0.25|0.21|0.18|0.15|0.12|0.09|0.065|0.045|0.03")
 fc = (f"color=black:s={W}x{H}:r=30[bg];"
-      f"[0:v]trim=end={TF:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={TV1 - TF + CAUDA:.3f},"
+      f"[0:v]trim=end={TF:.3f},setpts=PTS-STARTPTS,fps=30[v1];[1:v]fps=30,format=yuv420p,setsar=1[v2];[v1][v2]concat=n=2:v=1:a=0,"
       f"hue=s='if(gte(t,{TV1:.3f}),0,1)',scale=w='{lado}':h='{lado}':eval=frame[q];"
       f"[bg][q]overlay=x='(W-w)/2':y='(H-h)/2':shortest=1:eval=frame[vout];"
       f"[0:a]asplit[a][b];[a]atrim=0:{TV1:.3f},afade=t=out:st={TV1 - 0.04:.3f}:d=0.04,apad=pad_dur={CAUDA}[m];"
       f"[b]atrim={TV0:.3f}:{TV1:.3f},asetpts=PTS-STARTPTS,apad=pad_dur={CAUDA},{ECO},lowpass=f=6000,highpass=f=150,"
       f"volume=0.55,adelay={int(TV0 * 1000)}:all=1[w];[m][w]amix=inputs=2:normalize=0:duration=first[aout]")
-run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
+# quadro congelado como imagem (o tpad do ffmpeg 7 do GitHub não congelava)
+run(["ffmpeg", "-v", "error", "-y", "-ss", f"{TF - 0.05:.3f}", "-i", OUT + "dentro.mp4", "-frames:v", "1", OUT + "congela.png"])
+run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "dentro.mp4", "-loop", "1", "-framerate", "30", "-t", f"{TV1 - TF + CAUDA + 0.2:.3f}",
+     "-i", OUT + "congela.png", "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
      "-t", f"{TV1 + CAUDA:.3f}", *enc, OUT + f"gancho-{W}.mp4"])
 print("pronto:", OUT + f"gancho-{W}.mp4", "| exposeds:", round(T, 2), "s")
