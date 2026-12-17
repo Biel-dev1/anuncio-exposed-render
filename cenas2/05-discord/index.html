@@ -16,21 +16,25 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
-    #dc { position: absolute; left: 70px; top: 330px; width: 940px; height: 960px; border-radius: 28px; background: #313338; box-shadow: 0 40px 100px rgba(0,0,0,.85), 0 0 0 3px rgba(212,175,55,.35); overflow: hidden; }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
+    #dc { position: absolute; left: 70px; top: 200px; width: 940px; height: 1060px; border-radius: 28px; background: #313338; box-shadow: 0 40px 100px rgba(0,0,0,.85), 0 0 0 3px rgba(212,175,55,.35); overflow: hidden; }
     #dc-top { height: 96px; background: #2b2d31; border-bottom: 2px solid #1f2023; color: #f2f3f5; font: 800 40px/96px Montserrat, sans-serif; padding-left: 36px; }
     #dc-top span { color: #80848e; margin-right: 10px; }
     #dc-list { padding: 30px 36px; }
     .msg { display: flex; gap: 26px; margin-bottom: 34px; opacity: 0; }
     .ava { width: 84px; height: 84px; border-radius: 50%; flex: none; }
     .who { font: 800 34px/1.2 Montserrat, sans-serif; } .hr { color: #80848e; font-size: 24px; font-weight: 600; margin-left: 16px; }
-    .txt { color: #dbdee1; font: 600 38px/1.3 Montserrat, sans-serif; margin-top: 6px; }
-    #dw { top: 1330px; } #dw span { display: inline-block; padding: 24px 46px; border-radius: 24px; background: #111; border: 5px solid #ff5a4a; color: #ff8a7a; font-weight: 900; font-size: 62px; letter-spacing: .05em; box-shadow: 0 0 50px rgba(255,90,74,.5); }
-    #dc1 { top: 200px; font-size: 56px; }
+    .txt { color: #dbdee1; font: 600 40px/1.3 Montserrat, sans-serif; margin-top: 6px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6.3" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 <div id="bp0" class="bp" style="left:256px;top:1848px;width:3.6px;height:3.6px;opacity:0.55"></div>
 <div id="bp1" class="bp" style="left:1059px;top:402px;width:6.2px;height:6.2px;opacity:0.43"></div>
 <div id="bp2" class="bp" style="left:220px;top:1595px;width:3.4px;height:3.4px;opacity:0.32"></div>
@@ -67,14 +71,47 @@
 <div id="bp33" class="bp" style="left:305px;top:560px;width:7.0px;height:7.0px;opacity:0.45"></div>
 <div id="g1" class="glow" style="left:-300px;top:150px"></div>
 <div id="g2" class="glow" style="left:480px;top:1000px"></div>
-      <div id="dc1" class="ctr fino">e quem perde <b style="font-weight:900;color:#f3d77a">pede tela</b>...</div>
       <div id="dc"><div id="dc-top"><span>#</span>ap-x1-sala-3</div><div id="dc-list">
         <div id="dm0" class="msg"><div class="ava" style="background:#e06c75"></div><div><div class="who" style="color:#e06c75">jogador_chorão<span class="hr">hoje às 22:50</span></div><div class="txt"><span id="dt0"><span style="display:inline-block"><span class="lt">q</span><span class="lt">u</span><span class="lt">e</span><span class="lt">r</span><span class="lt">o</span></span> <span style="display:inline-block"><span class="lt">t</span><span class="lt">e</span><span class="lt">l</span><span class="lt">a</span><span class="lt">,</span></span> <span style="display:inline-block"><span class="lt">t</span><span class="lt">á</span></span> <span style="display:inline-block"><span class="lt">x</span><span class="lt">i</span><span class="lt">t</span><span class="lt">a</span><span class="lt">d</span><span class="lt">o</span></span></span></div></div></div>
         <div id="dm1" class="msg"><div class="ava" style="background:#f3d77a"></div><div><div class="who" style="color:#f3d77a">ADM<span class="hr">hoje às 22:51</span></div><div class="txt"><span id="dt1"><span style="display:inline-block"><span class="lt">e</span><span class="lt">s</span><span class="lt">c</span><span class="lt">o</span><span class="lt">l</span><span class="lt">h</span><span class="lt">e</span></span> <span style="display:inline-block"><span class="lt">a</span></span> <span style="display:inline-block"><span class="lt">c</span><span class="lt">a</span><span class="lt">l</span><span class="lt">l</span></span></span></div></div></div>
         <div id="dm2" class="msg"><div class="ava" style="background:#8fd18f"></div><div><div class="who" style="color:#8fd18f">jogador_limpo<span class="hr">hoje às 22:52</span></div><div class="txt"><span id="dt2"><span style="display:inline-block"><span class="lt">a</span><span class="lt">h</span><span class="lt">h</span><span class="lt">,</span></span> <span style="display:inline-block"><span class="lt">v</span><span class="lt">a</span><span class="lt">i</span></span> <span style="display:inline-block"><span class="lt">p</span><span class="lt">e</span><span class="lt">d</span><span class="lt">i</span><span class="lt">r</span></span> <span style="display:inline-block"><span class="lt">t</span><span class="lt">e</span><span class="lt">l</span><span class="lt">a</span></span> <span style="display:inline-block"><span class="lt">s</span><span class="lt">ó</span></span> <span style="display:inline-block"><span class="lt">p</span><span class="lt">r</span><span class="lt">a</span></span> <span style="display:inline-block"><span class="lt">a</span><span class="lt">t</span><span class="lt">r</span><span class="lt">a</span><span class="lt">s</span><span class="lt">a</span><span class="lt">r</span></span> <span style="display:inline-block"><span class="lt">o</span></span> <span style="display:inline-block"><span class="lt">l</span><span class="lt">a</span><span class="lt">d</span><span class="lt">o</span><span class="lt">,</span></span> <span style="display:inline-block"><span class="lt">i</span><span class="lt">r</span><span class="lt">m</span><span class="lt">ã</span><span class="lt">o</span><span class="lt">?</span></span> <span style="display:inline-block"><span class="lt">e</span><span class="lt">u</span></span> <span style="display:inline-block"><span class="lt">d</span><span class="lt">e</span><span class="lt">i</span></span> <span style="display:inline-block"><span class="lt">s</span><span class="lt">ó</span></span> <span style="display:inline-block"><span class="lt">p</span><span class="lt">e</span><span class="lt">i</span><span class="lt">t</span><span class="lt">o</span></span></span></div></div></div>
       </div></div>
-      <div id="dw" class="ctr" style="opacity:0"><span>40 MIN DEPOIS...</span></div>
-      </div>
+<div id="kb0" class="kb" style="top:1340px">
+<div class="kl ctr" style="position:relative">
+<span id="w1692" class="kw" style="font-size:64px">Isso</span>
+<span id="w1739" class="kw" style="font-size:64px">quando</span>
+<span id="w1770" class="kw" style="font-size:64px">quem</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w1794" class="kw" style="font-size:64px">perde</span>
+<span id="w1834" class="kw" style="font-size:64px">não</span>
+<span id="w1860" class="kw" style="font-size:64px">pede</span>
+</div>
+</div>
+<div id="kb1" class="kb" style="top:1340px">
+<div class="kl ctr" style="position:relative">
+<span id="w1896" class="kw k" style="font-size:108px">TELA</span>
+<span id="w1923" class="kw" style="font-size:64px">só</span>
+<span id="w1957" class="kw" style="font-size:64px">pra</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w1978" class="kw k r" style="font-size:108px">ATRASAR</span>
+<span id="w2022" class="kw" style="font-size:64px">o</span>
+<span id="w2030" class="kw" style="font-size:64px">lado</span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:1340px">
+<div class="kl ctr" style="position:relative">
+<span id="w2050" class="kw" style="font-size:64px">de</span>
+<span id="w2068" class="kw" style="font-size:64px">quem</span>
+<span id="w2082" class="kw" style="font-size:64px">joga</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w2114" class="kw" style="font-size:64px">na</span>
+<span id="w2122" class="kw k" style="font-size:108px">MORAL.</span>
+</div>
+</div>
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -126,9 +163,33 @@ tl.fromTo("#dm1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, eas
 { const L = gsap.utils.toArray("#dt1 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 1.9000000000000001 + i * 0.45 / L.length)); }
 tl.fromTo("#dm2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.8);
 { const L = gsap.utils.toArray("#dt2 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 2.9 + i * 1.1 / L.length)); }
-tl.fromTo("#dc1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.1);
-tl.fromTo("#dc", { y: 40 }, { y: -60, duration: 6.3, ease: "sine.inOut" }, 0);
-tl.fromTo("#dw", { opacity: 0, scale: 2.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.18, ease: "power4.in" }, 4.5);tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.04 }] }, 4.68);
+tl.fromTo("#dc", { y: 30 }, { y: -30, duration: 6.3, ease: "sine.inOut" }, 0);
+tl.fromTo("#w1692", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.37);
+tl.fromTo("#w1739", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.85);
+tl.fromTo("#w1770", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.15);
+tl.fromTo("#w1794", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.39);
+tl.fromTo("#w1834", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.79);
+tl.fromTo("#w1860", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.0500000000000003);
+tl.to("#kb0", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 2.26);
+tl.fromTo("#kb0", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 0.37);
+tl.fromTo("#w1896", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 2.41);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 2.41);
+tl.to("#punch", { keyframes: [{ x: -12, y: 7, duration: .04 }, { x: 10, y: -6, duration: .04 }, { x: -5, y: 3, duration: .04 }, { x: 0, y: 0, duration: .04 }] }, 2.5300000000000002);
+tl.fromTo("#w1923", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.6900000000000004);
+tl.fromTo("#w1957", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.0300000000000002);
+tl.fromTo("#w1978", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 3.23);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 3.23);
+tl.fromTo("#w2022", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.6700000000000004);
+tl.fromTo("#w2030", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.75);
+tl.to("#kb1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 3.8);
+tl.fromTo("#kb1", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 2.41);
+tl.fromTo("#w2050", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.95);
+tl.fromTo("#w2068", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.13);
+tl.fromTo("#w2082", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.2700000000000005);
+tl.fromTo("#w2114", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.59);
+tl.fromTo("#w2122", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 4.67);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 4.67);
+tl.fromTo("#kb2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 3.95);
       tl.to({}, { duration: 0.01 }, 6.29);
       window.__timelines["main"] = tl;
     </script>

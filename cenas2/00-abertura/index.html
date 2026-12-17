@@ -16,14 +16,19 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
     .mv { position: absolute; width: 540px; height: 640px; object-fit: cover; filter: grayscale(1) blur(6px) brightness(.38); }
     #veu { position: absolute; inset: 0; background: radial-gradient(ellipse 700px 600px at 50% 46%, rgba(7,6,4,.35), rgba(7,6,4,.92)); }
-    #t1 { top: 700px; font-size: 64px; } #t2 { top: 800px; font-size: 128px; } #t3 { top: 940px; font-size: 128px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="4.3" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 
       <video id="m0" class="clip mv" src="assets/dapazz027_2026-12-16-22-51-45_1797472305823.mp4" data-start="0" data-media-start="0.5" data-track-index="0" muted playsinline style="left:0px;top:0px"></video>
       <video id="m1" class="clip mv" src="assets/org.hydra000_2026-12-16-22-52-01_1797472321519.mp4" data-start="0" data-media-start="0.2" data-track-index="1" muted playsinline style="left:540px;top:0px"></video>
@@ -31,10 +36,29 @@
       <video id="m3" class="clip mv" src="assets/org_obscuro_2026-12-16-22-52-30_1797472350291.mp4" data-start="0" data-media-start="2.5" data-track-index="3" muted playsinline style="left:540px;top:640px"></video>
       <video id="m4" class="clip mv" src="assets/shelbygmbr_2026-12-16-22-51-30_1797472290434.mp4" data-start="0" data-media-start="5.0" data-track-index="4" muted playsinline style="left:270px;top:1280px"></video>
       <div id="veu"></div>
-      <div id="t1" class="ctr fino">provavelmente você já</div>
-      <div id="t2" class="ctr"><span id="p1" class="gig"><span class="lt">P</span><span class="lt">A</span><span class="lt">S</span><span class="lt">S</span><span class="lt">O</span><span class="lt">U</span><span class="lt">&nbsp;</span><span class="lt">P</span><span class="lt">O</span><span class="lt">R</span></span></div>
-      <div id="t3" class="ctr"><span id="p2" class="gig"><span class="lt">E</span><span class="lt">S</span><span class="lt">S</span><span class="lt">A</span><span class="lt">.</span></span></div>
-      </div>
+<div id="kb0" class="kb" style="top:780px">
+<div class="kl ctr" style="position:relative">
+<span id="w38" class="kw" style="font-size:76px">é...</span>
+</div>
+</div>
+<div id="kb1" class="kb" style="top:780px">
+<div class="kl ctr" style="position:relative">
+<span id="w124" class="kw" style="font-size:76px">Provavelmente</span>
+<span id="w227" class="kw" style="font-size:76px">você</span>
+<span id="w268" class="kw" style="font-size:76px">já</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w290" class="kw" style="font-size:76px">passou</span>
+<span id="w322" class="kw" style="font-size:76px">por</span>
+<span id="w344" class="kw" style="font-size:76px">essa</span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:780px">
+<div class="kl ctr" style="position:relative">
+<span id="w360" class="kw k" style="font-size:140px">SITUAÇÃO.</span>
+</div>
+</div>
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -46,9 +70,20 @@
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 4.3, ease: "sine.inOut" }, 0);
 
 tl.fromTo(".mv", { scale: 1.15 }, { scale: 1.0, duration: 4.5, ease: "sine.out" }, 0);
-tl.fromTo("#t1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.24);
-{ const L = gsap.utils.toArray("#p1 .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 2.9 + k * 0.35); tl.to(el, { opacity: 0.25, duration: 0.02 }, 2.9 + k * 0.35 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 2.9 + k * 0.35 + 0.1); }); }
-{ const L = gsap.utils.toArray("#p2 .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 3.44 + k * 0.25); tl.to(el, { opacity: 0.25, duration: 0.02 }, 3.44 + k * 0.25 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 3.44 + k * 0.25 + 0.1); }); }
+tl.fromTo("#w38", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.33);
+tl.to("#kb0", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.04);
+tl.fromTo("#kb0", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 0.33);
+tl.fromTo("#w124", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.19);
+tl.fromTo("#w227", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.23);
+tl.fromTo("#w268", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.6300000000000003);
+tl.fromTo("#w290", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.85);
+tl.fromTo("#w322", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.1700000000000004);
+tl.fromTo("#w344", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.39);
+tl.to("#kb1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 3.4);
+tl.fromTo("#kb1", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 1.19);
+tl.fromTo("#w360", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 3.5500000000000003);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 3.5500000000000003);
+tl.fromTo("#kb2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 3.5500000000000003);
       tl.to({}, { duration: 0.01 }, 4.29);
       window.__timelines["main"] = tl;
     </script>

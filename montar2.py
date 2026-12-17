@@ -30,12 +30,12 @@ clipaud = [((OBS if c["nome"] in ("hack", "limpo") else SHE), {"hack": 10.48, "s
             c["fim"] - c["ini"], c["ini"]) for c in PL if c["nome"] in ("hack", "some", "limpo", "dinheiro")]
 
 # som da parte narrada: voz + efeitos (1 por vez) + fala dos exposeds bem baixinha por baixo
-SFX = [("whoosh1", 4.3, .35), ("impacto", 5.26, .5), ("clique", 6.58, .5), ("clique", 8.08, .45), ("impacto", 13.18, .7),
-       ("whoosh2", 16.75, .45), ("notificacao", 17.7, .4), ("notificacao", 19.3, .4), ("impacto", 21.0, .7),
-       ("whoosh1", 23.2, .4), ("impacto", 25.6, .8), ("clique", 27.8, .6), ("clique", 28.76, .6), ("clique", 29.86, .6),
+SFX = [("whoosh1", 4.3, .35), ("impacto", 5.26, .6), ("clique", 6.58, .5), ("clique", 8.08, .45), ("impacto", 13.18, .7),
+       ("whoosh2", 16.75, .45), ("notificacao", 17.7, .4), ("notificacao", 19.3, .4), 
+       ("whoosh1", 23.2, .4), ("impacto", 25.68, .8), ("clique", 27.8, .6), ("clique", 28.76, .6), ("clique", 29.86, .6),
        ("clique", 31.18, .6), ("impacto", 32.52, .7), ("notificacao", 33.5, .45), ("whoosh1", 36.8, .5), ("explosao2", 38.95, .6),
-       ("impacto", 41.12, .8), ("clique", 44.5, .5), ("clique", 46.0, .5), ("impacto", 48.3, .45), ("impacto", 50.7, .45),
-       ("impacto", 51.6, .45), ("explosao1", 54.1, .7), ("notificacao", 55.0, .6), ("impacto", 59.16, .8), ("clique", 63.3, .6)]
+       ("impacto", 41.2, .8), ("clique", 44.54, .5), ("clique", 46.0, .5), ("impacto", 48.52, .45), ("impacto", 50.96, .45),
+       ("impacto", 52.16, .45), ("explosao1", 54.3, .7), ("notificacao", 55.14, .5), ("impacto", 59.16, .8), ("clique", 63.3, .6)]
 last = -9
 for _, t, _ in SFX:
     assert t - last >= 0.4, ("efeitos colados", t); last = t

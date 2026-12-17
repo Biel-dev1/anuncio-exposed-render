@@ -16,19 +16,23 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
-    .tile { position: absolute; width: 108px; height: 108px; border-radius: 10px; background: linear-gradient(160deg,#4a3d22 0%,#2a2214 60%,#1a150c 100%); border: 2px solid rgba(243,215,122,.45); box-shadow: inset 0 2px 0 rgba(255,240,190,.25); }
-    #cb { position: absolute; left: 240px; top: 520px; width: 600px; height: 600px; transform: perspective(1400px) rotateX(18deg); }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
+    .tb { position: absolute; left: 240px; top: 420px; width: 600px; height: 600px; }
+    .tile { position: absolute; width: 108px; height: 108px; border-radius: 10px; background: linear-gradient(160deg,#4a3d22 0%,#2a2214 60%,#1a150c 100%); border: 3px solid; box-shadow: inset 0 2px 0 rgba(255,240,190,.25); }
     .lk { position: absolute; opacity: 0; filter: drop-shadow(0 0 14px rgba(243,215,122,.9)); }
-    .ab { position: absolute; width: 108px; height: 108px; border-radius: 10px; background: #0d0b07; border: 2px solid rgba(212,175,55,.25); color: #f3d77a; font: 900 44px/108px Montserrat, sans-serif; text-align: center; opacity: 0; }
-    #c1 { top: 230px; font-size: 58px; } #c2 { top: 310px; font-size: 110px; }
-    #srv { top: 1170px; opacity: 0; } #srv span { display: inline-block; padding: 18px 40px; border-radius: 22px; background: linear-gradient(180deg,#f3d77a,#b8901f); color: #1a1406; font-weight: 900; font-size: 42px; box-shadow: 0 0 40px rgba(243,215,122,.5); }
-    #nos { position: absolute; left: 0; top: 1270px; width: 1080px; height: 80px; }
-    .no { position: absolute; top: 0; padding: 12px 26px; border-radius: 18px; border: 4px solid #ff5a4a; color: #ff8a7a; font-weight: 900; font-size: 36px; background: rgba(0,0,0,.5); opacity: 0; white-space: nowrap; }
+    .ab { position: absolute; width: 108px; height: 108px; border-radius: 10px; background: #0d0b07; border: 3px solid rgba(46,204,113,.7); color: #2ecc71; font: 900 50px/102px Montserrat, sans-serif; text-align: center; opacity: 0; }
+    #dele { opacity: 0; } #sv { position: absolute; left: 465px; top: 620px; opacity: 0; filter: drop-shadow(0 0 30px rgba(243,215,122,.6)); }
+    #sv .lk2 { position: absolute; left: 44px; top: -70px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="7.28" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 <div id="bp0" class="bp" style="left:131px;top:1349px;width:6.3px;height:6.3px;opacity:0.67"></div>
 <div id="bp1" class="bp" style="left:783px;top:1264px;width:4.5px;height:4.5px;opacity:0.54"></div>
 <div id="bp2" class="bp" style="left:143px;top:429px;width:7.5px;height:7.5px;opacity:0.38"></div>
@@ -65,46 +69,55 @@
 <div id="bp33" class="bp" style="left:754px;top:1858px;width:5.6px;height:5.6px;opacity:0.62"></div>
 <div id="g1" class="glow" style="left:-300px;top:150px"></div>
 <div id="g2" class="glow" style="left:480px;top:1000px"></div>
-      <div id="c1" class="ctr fino">você esconde as suas,</div>
-      <div id="c2" class="ctr"><span id="cl" class="gig"><span class="lt">A</span><span class="lt">B</span><span class="lt">R</span><span class="lt">E</span><span class="lt">&nbsp;</span><span class="lt">A</span><span class="lt">S</span><span class="lt">&nbsp;</span><span class="lt">D</span><span class="lt">E</span><span class="lt">L</span><span class="lt">E</span></span></div>
-      <div id="cb">
-<div class="tile" style="left:0px;top:0px"></div>
-<div class="tile" style="left:123px;top:0px"></div>
-<div class="tile" style="left:246px;top:0px"></div>
-<div class="tile" style="left:369px;top:0px"></div>
-<div class="tile" style="left:492px;top:0px"></div>
-<div class="tile" style="left:0px;top:123px"></div>
-<div class="tile" style="left:123px;top:123px"></div>
-<div class="tile" style="left:246px;top:123px"></div>
-<div class="tile" style="left:369px;top:123px"></div>
-<div class="tile" style="left:492px;top:123px"></div>
-<div class="tile" style="left:0px;top:246px"></div>
-<div class="tile" style="left:123px;top:246px"></div>
-<div class="tile" style="left:246px;top:246px"></div>
-<div class="tile" style="left:369px;top:246px"></div>
-<div class="tile" style="left:492px;top:246px"></div>
-<div class="tile" style="left:0px;top:369px"></div>
-<div class="tile" style="left:123px;top:369px"></div>
-<div class="tile" style="left:246px;top:369px"></div>
-<div class="tile" style="left:369px;top:369px"></div>
-<div class="tile" style="left:492px;top:369px"></div>
-<div class="tile" style="left:0px;top:492px"></div>
-<div class="tile" style="left:123px;top:492px"></div>
-<div class="tile" style="left:246px;top:492px"></div>
-<div class="tile" style="left:369px;top:492px"></div>
-<div class="tile" style="left:492px;top:492px"></div>
-<div class="lk" style="left:392px;top:18px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div>
-<div class="lk" style="left:146px;top:264px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div>
-<div class="lk" style="left:515px;top:387px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div>
-<div class="lk" style="left:23px;top:510px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div>
-<div class="ab" style="left:123px;top:123px">1</div>
-<div class="ab" style="left:246px;top:123px">2</div>
-<div class="ab" style="left:369px;top:246px">1</div>
-<div class="ab" style="left:0px;top:0px"></div>
-      </div>
-      <div id="srv" class="ctr"><span>MINAS GUARDADAS NO SERVIDOR</span></div>
-      <div id="nos"><div id="n1" class="no" style="left:70px">SEM HACK</div><div id="n2" class="no" style="left:360px">SEM ADM</div><div id="n3" class="no" style="left:640px">SEM PEDIR TELA</div></div>
-      </div>
+      <div id="seu" class="tb"><div class="tile" style="left:0px;top:0px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:123px;top:0px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:246px;top:0px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:369px;top:0px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:492px;top:0px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:0px;top:123px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:123px;top:123px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:246px;top:123px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:369px;top:123px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:492px;top:123px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:0px;top:246px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:123px;top:246px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:246px;top:246px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:369px;top:246px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:492px;top:246px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:0px;top:369px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:123px;top:369px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:246px;top:369px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:369px;top:369px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:492px;top:369px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:0px;top:492px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:123px;top:492px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:246px;top:492px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:369px;top:492px;border-color:rgba(243,215,122,.55)"></div><div class="tile" style="left:492px;top:492px;border-color:rgba(243,215,122,.55)"></div><div class="lk" style="left:392px;top:18px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div><div class="lk" style="left:146px;top:264px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div><div class="lk" style="left:515px;top:387px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div><div class="lk" style="left:23px;top:510px"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div></div>
+      <div id="dele" class="tb"><div class="tile" style="left:0px;top:0px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:123px;top:0px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:246px;top:0px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:369px;top:0px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:492px;top:0px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:0px;top:123px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:123px;top:123px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:246px;top:123px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:369px;top:123px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:492px;top:123px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:0px;top:246px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:123px;top:246px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:246px;top:246px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:369px;top:246px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:492px;top:246px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:0px;top:369px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:123px;top:369px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:246px;top:369px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:369px;top:369px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:492px;top:369px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:0px;top:492px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:123px;top:492px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:246px;top:492px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:369px;top:492px;border-color:rgba(255,90,74,.6)"></div><div class="tile" style="left:492px;top:492px;border-color:rgba(255,90,74,.6)"></div><div id="ab0" class="ab" style="left:123px;top:123px">1</div><div id="ab1" class="ab" style="left:246px;top:123px">2</div><div id="ab2" class="ab" style="left:369px;top:246px">1</div><div id="ab3" class="ab" style="left:123px;top:369px">1</div></div>
+      <div id="sv"><svg viewBox="0 0 120 150" width="150" height="190"><rect x="10" y="10" width="100" height="38" rx="8" fill="#2a2214" stroke="#d4af37" stroke-width="4"/><rect x="10" y="56" width="100" height="38" rx="8" fill="#2a2214" stroke="#d4af37" stroke-width="4"/><rect x="10" y="102" width="100" height="38" rx="8" fill="#2a2214" stroke="#d4af37" stroke-width="4"/><circle cx="90" cy="29" r="6" fill="#2ecc71"/><circle cx="90" cy="75" r="6" fill="#2ecc71"/><circle cx="90" cy="121" r="6" fill="#2ecc71"/></svg><div class="lk2"><svg viewBox="0 0 60 70" width="62" height="72"><rect x="8" y="30" width="44" height="36" rx="6" fill="#f3d77a" stroke="#3d2b0c" stroke-width="4"/><path d="M18 30 V20 a12 12 0 0 1 24 0 V30" fill="none" stroke="#f3d77a" stroke-width="7"/><circle cx="30" cy="47" r="5" fill="#3d2b0c"/></svg></div></div>
+<div id="kb0" class="kb" style="top:1220px">
+<div class="kl ctr" style="position:relative">
+<span id="w4562" class="kw" style="font-size:64px">Você</span>
+<span id="w4602" class="kw k" style="font-size:108px">ESCONDE</span>
+<span id="w4648" class="kw" style="font-size:64px">suas</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w4658" class="kw k" style="font-size:108px">MINAS,</span>
+</div>
+</div>
+<div id="kb1" class="kb" style="top:1220px">
+<div class="kl ctr" style="position:relative">
+<span id="w4718" class="kw k" style="font-size:108px">ABRE</span>
+<span id="w4760" class="kw" style="font-size:64px">as</span>
+<span id="w4772" class="kw k" style="font-size:108px">DELE.</span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:1220px">
+<div class="kl ctr" style="position:relative">
+<span id="w4816" class="kw" style="font-size:64px">Sem</span>
+<span id="w4852" class="kw k r" style="font-size:108px">HACK,</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w4906" class="kw" style="font-size:64px">as</span>
+<span id="w4928" class="kw k" style="font-size:108px">MINAS</span>
+<span id="w4962" class="kw" style="font-size:64px">ficam</span>
+</div>
+</div>
+<div id="kb3" class="kb" style="top:1220px">
+<div class="kl ctr" style="position:relative">
+<span id="w4992" class="kw" style="font-size:64px">no</span>
+<span id="w5004" class="kw k" style="font-size:108px">SERVIDOR.</span>
+</div>
+</div>
+<div id="kb4" class="kb" style="top:1220px">
+<div class="kl ctr" style="position:relative">
+<span id="w5058" class="kw" style="font-size:64px">Sem</span>
+<span id="w5096" class="kw k" style="font-size:108px">ADM,</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w5160" class="kw" style="font-size:64px">sem</span>
+<span id="w5192" class="kw" style="font-size:64px">pedir</span>
+<span id="w5216" class="kw k" style="font-size:108px">TELA.</span>
+</div>
+</div>
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -150,15 +163,56 @@ tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -437, x: 25, duration: 7.28, ease: "none
 tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -283, x: 32, duration: 7.28, ease: "none" }, 0);
 tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 7.28, ease: "sine.inOut" }, 0);
 tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 7.28, ease: "sine.inOut" }, 0);
-tl.fromTo("#cb", { rotationZ: -6, scale: 0.9 }, { rotationZ: 6, scale: 1.05, duration: 7.3, ease: "sine.inOut" }, 0);
-tl.fromTo("#c1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.5);
-tl.fromTo(".lk", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.15, ease: "back.out(3)", stagger: 0.16 }, 0.8);
-{ const L = gsap.utils.toArray("#cl .lt"); const o = gsap.utils.shuffle(L.map((_, i) => i)); L.forEach((el, i) => { const k = o.indexOf(i) / L.length; tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.02 }, 1.9 + k * 0.35); tl.to(el, { opacity: 0.25, duration: 0.02 }, 1.9 + k * 0.35 + 0.05); tl.to(el, { opacity: 1, duration: 0.02 }, 1.9 + k * 0.35 + 0.1); }); }
-tl.fromTo(".ab", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)", stagger: 0.2 }, 2.1);
-tl.fromTo("#srv", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "back.out(2)" }, 4.1);
-tl.fromTo("#n1", { opacity: 0, scale: 2.4, rotation: -9 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.18, ease: "power4.in" }, 3.1);tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.04 }] }, 3.2800000000000002);
-tl.fromTo("#n2", { opacity: 0, scale: 2.4, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.18, ease: "power4.in" }, 5.5);tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.04 }] }, 5.68);
-tl.fromTo("#n3", { opacity: 0, scale: 2.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.18, ease: "power4.in" }, 6.4);tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.04 }] }, 6.58);
+tl.fromTo(".tb", { rotationZ: -4, scale: 0.94 }, { rotationZ: 4, scale: 1.02, duration: 7.3, ease: "sine.inOut" }, 0);
+tl.fromTo("#seu .lk", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.15, ease: "back.out(3)", stagger: 0.14 }, 0.82);
+tl.to("#seu .lk", { opacity: 0, duration: 0.2 }, 1.65);
+tl.to("#seu", { scaleX: 0, duration: 0.14, ease: "power2.in" }, 1.8);
+tl.fromTo("#dele", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power2.out" }, 1.94);
+tl.fromTo("#ab0", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }, 2.0);tl.fromTo("#ab1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }, 2.42);tl.fromTo("#ab2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }, 2.6);tl.fromTo("#ab3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }, 2.8);
+tl.to("#dele", { opacity: 0.2, scale: 0.85, filter: "blur(6px)", duration: 0.3 }, 3.9);
+tl.fromTo("#sv", { opacity: 0, y: 60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.08);
+tl.fromTo("#sv .lk2", { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "bounce.out" }, 4.84);
+tl.to("#sv", { scale: 1.1, duration: 0.15, yoyo: true, repeat: 1 }, 5.76);
+tl.to("#sv", { scale: 1.1, duration: 0.15, yoyo: true, repeat: 1 }, 6.96);
+tl.fromTo("#w4562", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.37);
+tl.fromTo("#w4602", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 0.7699999999999999);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 0.7699999999999999);
+tl.fromTo("#w4648", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.23);
+tl.fromTo("#w4658", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 1.3299999999999998);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 1.3299999999999998);
+tl.to("#kb0", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.78);
+tl.fromTo("#kb0", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 0.37);
+tl.fromTo("#w4718", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 1.93);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 1.93);
+tl.fromTo("#w4760", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.35);
+tl.fromTo("#w4772", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 2.47);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 2.47);
+tl.to("#kb1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 2.76);
+tl.fromTo("#kb1", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 1.93);
+tl.fromTo("#w4816", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.91);
+tl.fromTo("#w4852", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 3.27);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 3.27);
+tl.to("#punch", { keyframes: [{ x: -12, y: 7, duration: .04 }, { x: 10, y: -6, duration: .04 }, { x: -5, y: 3, duration: .04 }, { x: 0, y: 0, duration: .04 }] }, 3.39);
+tl.fromTo("#w4906", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.81);
+tl.fromTo("#w4928", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 4.03);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 4.03);
+tl.fromTo("#w4962", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.37);
+tl.to("#kb2", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 4.52);
+tl.fromTo("#kb2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 2.91);
+tl.fromTo("#w4992", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.67);
+tl.fromTo("#w5004", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 4.79);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 4.79);
+tl.to("#kb3", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 5.18);
+tl.fromTo("#kb3", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 4.67);
+tl.fromTo("#w5058", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.33);
+tl.fromTo("#w5096", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 5.71);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 5.71);
+tl.fromTo("#w5160", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.3500000000000005);
+tl.fromTo("#w5192", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.67);
+tl.fromTo("#w5216", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 6.91);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 6.91);
+tl.to("#punch", { keyframes: [{ x: -12, y: 7, duration: .04 }, { x: 10, y: -6, duration: .04 }, { x: -5, y: 3, duration: .04 }, { x: 0, y: 0, duration: .04 }] }, 7.03);
+tl.fromTo("#kb4", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 5.33);
       tl.to({}, { duration: 0.01 }, 7.2700000000000005);
       window.__timelines["main"] = tl;
     </script>

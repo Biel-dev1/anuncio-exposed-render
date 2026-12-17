@@ -16,6 +16,12 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
     #fg { position: absolute; left: 90px; top: 250px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(243,215,122,.45), rgba(243,215,122,0) 65%); }
     #fc { top: 300px; } .crown { filter: drop-shadow(0 0 30px rgba(243,215,122,.8)); }
     #f1 { top: 470px; font-size: 190px; } #f2 { top: 660px; font-size: 108px; letter-spacing: .12em; }
@@ -27,7 +33,7 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6.14" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 <div id="bp0" class="bp" style="left:396px;top:923px;width:5.1px;height:5.1px;opacity:0.42"></div>
 <div id="bp1" class="bp" style="left:289px;top:1219px;width:3.1px;height:3.1px;opacity:0.35"></div>
 <div id="bp2" class="bp" style="left:793px;top:595px;width:6.9px;height:6.9px;opacity:0.68"></div>
@@ -71,7 +77,8 @@
       <div id="fx" class="ctr"><span id="fxl" class=""><span class="lt">X</span><span class="lt">1</span><span class="lt">&nbsp;</span><span class="lt">N</span><span class="lt">A</span><span class="lt">&nbsp;</span><span class="lt">M</span><span class="lt">O</span><span class="lt">R</span><span class="lt">A</span><span class="lt">L</span></span></div>
       <div id="fb" class="ctr" style="opacity:0"><span>duelomines.store</span></div>
       <div id="f18" style="opacity:0">18+</div>
-      </div>
+
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -125,6 +132,7 @@ tl.fromTo("#fb", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0
 tl.to("#fb span", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.14);
 tl.fromTo("#f18", { opacity: 0, scale: 2, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 4.54);
 tl.fromTo("#f1, #f2", { filter: "brightness(1)" }, { filter: "brightness(1.5)", duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.04);
+
       tl.to({}, { duration: 0.01 }, 6.13);
       window.__timelines["main"] = tl;
     </script>

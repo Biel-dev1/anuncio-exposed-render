@@ -16,20 +16,23 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
-    .card { position: absolute; left: 140px; width: 800px; height: 300px; border-radius: 40px; background: linear-gradient(160deg,#2c2519,#120f0a); border: 3px solid #c9a646; box-shadow: 0 0 60px rgba(212,175,55,.3); display: flex; align-items: center; gap: 40px; padding: 0 50px; }
-    #vt { top: 330px; } #vb { top: 760px; flex-direction: row-reverse; text-align: right; }
-    .av { width: 200px; height: 200px; border-radius: 50%; border: 8px solid #e2bd4c; background-size: cover; background-position: center; flex: none; }
-    .nm { font-weight: 900; font-size: 58px; color: #fff; } .sb { font-weight: 700; font-size: 30px; color: #f3d77a; margin-top: 12px; letter-spacing: .06em; } .info { flex: 1; }
-    #vs { top: 630px; font-size: 170px; }
-    #rays { position: absolute; left: 140px; top: 300px; width: 800px; height: 800px; border-radius: 50%; background: repeating-conic-gradient(rgba(243,215,122,.5) 0 6deg, rgba(243,215,122,0) 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); opacity: 0; }
-    #duel { position: absolute; inset: 0; }
-    #lg1 { top: 560px; font-size: 190px; } #lg2 { top: 760px; font-size: 108px; letter-spacing: .12em; }
-    #v0 { top: 200px; font-size: 58px; }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
+    .card { position: absolute; left: 140px; width: 800px; height: 280px; border-radius: 40px; background: linear-gradient(160deg,#2c2519,#120f0a); border: 3px solid #c9a646; box-shadow: 0 0 60px rgba(212,175,55,.3); display: flex; align-items: center; gap: 40px; padding: 0 50px; }
+    #vt { top: 240px; } #vb { top: 700px; flex-direction: row-reverse; text-align: right; }
+    .av { width: 190px; height: 190px; border-radius: 50%; border: 8px solid #e2bd4c; background-size: cover; background-position: center; flex: none; }
+    .nm { font-weight: 900; font-size: 56px; color: #fff; } .sb { font-weight: 700; font-size: 28px; color: #f3d77a; margin-top: 12px; letter-spacing: .06em; } .info { flex: 1; }
+    #vs { top: 545px; font-size: 150px; }
+    #rays { position: absolute; left: 190px; top: 220px; width: 700px; height: 700px; border-radius: 50%; background: repeating-conic-gradient(rgba(243,215,122,.5) 0 6deg, rgba(243,215,122,0) 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); opacity: 0; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6.2" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 <div id="bp0" class="bp" style="left:289px;top:1316px;width:6.4px;height:6.4px;opacity:0.62"></div>
 <div id="bp1" class="bp" style="left:173px;top:432px;width:6.7px;height:6.7px;opacity:0.27"></div>
 <div id="bp2" class="bp" style="left:326px;top:829px;width:7.2px;height:7.2px;opacity:0.50"></div>
@@ -66,16 +69,49 @@
 <div id="bp33" class="bp" style="left:776px;top:206px;width:6.6px;height:6.6px;opacity:0.63"></div>
 <div id="g1" class="glow" style="left:-300px;top:150px"></div>
 <div id="g2" class="glow" style="left:480px;top:1000px"></div>
-      <div id="v0" class="ctr fino">imagina ele <b style="font-weight:900;color:#f3d77a">valendo</b>, ao vivo</div>
-      <div id="duel">
-        <div id="rays"></div>
-        <div id="vt" class="card"><div class="av" style="background-image:url(assets/img/av_shark.jpg)"></div><div class="info"><div class="nm">FORASHARK</div><div class="sb">ADVERSÁRIO</div></div></div>
-        <div id="vb" class="card"><div class="av" style="background-image:url(assets/img/av_dono.jpg)"></div><div class="info"><div class="nm">VOCÊ</div><div class="sb">PRONTO PRO DUELO</div></div></div>
-        <div id="vs" class="ctr"><span class="gig">VS</span></div>
-      </div>
-      <div id="lg1" class="ctr"><span id="l1" class="gig"><span class="lt">D</span><span class="lt">U</span><span class="lt">E</span><span class="lt">L</span><span class="lt">O</span></span></div>
-      <div id="lg2" class="ctr"><span id="l2" class="gig"><span class="lt">D</span><span class="lt">E</span><span class="lt">&nbsp;</span><span class="lt">M</span><span class="lt">I</span><span class="lt">N</span><span class="lt">A</span><span class="lt">S</span></span></div>
-      </div>
+      <div id="rays"></div>
+      <div id="vt" class="card"><div class="av" style="background-image:url(assets/img/av_shark.jpg)"></div><div class="info"><div class="nm">FORASHARK</div><div class="sb">ADVERSÁRIO</div></div></div>
+      <div id="vb" class="card"><div class="av" style="background-image:url(assets/img/av_dono.jpg)"></div><div class="info"><div class="nm">VOCÊ</div><div class="sb">PRONTO PRO DUELO</div></div></div>
+      <div id="vs" class="ctr"><span class="gig">VS</span></div>
+<div id="kb0" class="kb" style="top:1130px">
+<div class="kl ctr" style="position:relative">
+<span id="w3940" class="kw" style="font-size:64px">Agora</span>
+<span id="w3984" class="kw" style="font-size:64px">imagina</span>
+<span id="w4034" class="kw" style="font-size:64px">ele</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w4047" class="kw k" style="font-size:108px">VALENDO,</span>
+</div>
+</div>
+<div id="kb1" class="kb" style="top:1130px">
+<div class="kl ctr" style="position:relative">
+<span id="w4110" class="kw" style="font-size:64px">num</span>
+<span id="w4132" class="kw k" style="font-size:108px">X1</span>
+<span id="w4184" class="kw" style="font-size:64px">contra</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w4218" class="kw" style="font-size:64px">outra</span>
+<span id="w4242" class="kw" style="font-size:64px">pessoa,</span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:1130px">
+<div class="kl ctr" style="position:relative">
+<span id="w4320" class="kw" style="font-size:64px">ao</span>
+<span id="w4350" class="kw k" style="font-size:108px">VIVO.</span>
+</div>
+</div>
+<div id="kb3" class="kb" style="top:1130px">
+<div class="kl ctr" style="position:relative">
+<span id="w4408" class="kw" style="font-size:64px">É</span>
+<span id="w4450" class="kw" style="font-size:64px">o</span>
+<span id="w4454" class="kw k" style="font-size:108px">DUELO</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w4494" class="kw" style="font-size:64px">de</span>
+<span id="w4508" class="kw k" style="font-size:108px">MINAS.</span>
+</div>
+</div>
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -121,18 +157,42 @@ tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -166, x: -38, duration: 6.2, ease: "none
 tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -450, x: 25, duration: 6.2, ease: "none" }, 0);
 tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 6.2, ease: "sine.inOut" }, 0);
 tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 6.2, ease: "sine.inOut" }, 0);
-tl.fromTo("#v0", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.2);
-tl.fromTo("#vt", { x: -900, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0.9);
-tl.fromTo("#vb", { x: 900, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 1.05);
-tl.fromTo("#vs", { scale: 3.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 1.72);
-tl.fromTo("#rays", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1.25, rotation: 60, duration: 0.8, ease: "power3.out" }, 1.92);
-tl.to("#rays", { opacity: 0.4, rotation: 160, duration: 3, ease: "none" }, 2.7);
-tl.fromTo("#duel", { x: 0 }, { keyframes: [{ x: -18, duration: .04 }, { x: 14, duration: .04 }, { x: -8, duration: .04 }, { x: 0, duration: .04 }] }, 1.92);
-tl.fromTo("#vb .av", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, 2.8);
-tl.fromTo("#vt .av", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, 4.0);
-tl.to("#duel, #v0", { opacity: 0.12, scale: 0.92, filter: "blur(8px)", duration: 0.35, ease: "power2.inOut" }, 4.8);
-{ const L = gsap.utils.toArray("#l1 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 5.1 + i * 0.3 / L.length)); }
-{ const L = gsap.utils.toArray("#l2 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 5.5 + i * 0.3 / L.length)); }
+tl.fromTo("#vt", { x: -900, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 0.94);
+tl.fromTo("#vb", { x: 900, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "power4.out" }, 1.1);
+tl.fromTo("#vs", { scale: 3.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 1.8);
+tl.fromTo("#rays", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1.2, rotation: 60, duration: 0.8, ease: "power3.out" }, 2.0);
+tl.to("#rays", { opacity: 0.4, rotation: 200, duration: 4, ease: "none" }, 2.8);
+tl.fromTo("#vt, #vb", { x: 0 }, { keyframes: [{ x: -18, duration: .04 }, { x: 15, duration: .04 }, { x: -9, duration: .04 }, { x: 0, duration: .04 }] }, 2.0);
+tl.fromTo("#vt .av", { scale: 1 }, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, 2.78);
+tl.fromTo("#w3940", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.02);
+tl.fromTo("#w3984", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.39);
+tl.fromTo("#w4034", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.8899999999999999);
+tl.fromTo("#w4047", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 1.03);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 1.03);
+tl.to("#kb0", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 1.5);
+tl.fromTo("#kb0", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 0.02);
+tl.fromTo("#w4110", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.65);
+tl.fromTo("#w4132", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 1.8699999999999999);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 1.8699999999999999);
+tl.to("#punch", { keyframes: [{ x: -12, y: 7, duration: .04 }, { x: 10, y: -6, duration: .04 }, { x: -5, y: 3, duration: .04 }, { x: 0, y: 0, duration: .04 }] }, 1.9899999999999998);
+tl.fromTo("#w4184", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.39);
+tl.fromTo("#w4218", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.73);
+tl.fromTo("#w4242", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.97);
+tl.to("#kb1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 3.5999999999999996);
+tl.fromTo("#kb1", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 1.65);
+tl.fromTo("#w4320", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.75);
+tl.fromTo("#w4350", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 4.05);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 4.05);
+tl.to("#kb2", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 4.4799999999999995);
+tl.fromTo("#kb2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 3.75);
+tl.fromTo("#w4408", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.63);
+tl.fromTo("#w4450", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.05);
+tl.fromTo("#w4454", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 5.09);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 5.09);
+tl.fromTo("#w4494", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.49);
+tl.fromTo("#w4508", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 5.63);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 5.63);
+tl.fromTo("#kb3", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 4.63);
       tl.to({}, { duration: 0.01 }, 6.19);
       window.__timelines["main"] = tl;
     </script>

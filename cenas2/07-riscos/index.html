@@ -16,14 +16,18 @@
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
-    #r0 { top: 380px; font-size: 62px; } #r1 { top: 460px; font-size: 62px; }
-    .rw { white-space: nowrap; position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; transform: translateX(1100px); }
-    .x { position: absolute; left: 80px; top: 50%; width: 920px; height: 20px; margin-top: -10px; background: #ff3b30; border-radius: 10px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 26px rgba(255,59,48,.85); }
+    .kb { position: absolute; left: 0; width: 1080px; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
+    .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
+    .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
+    .kx { position: absolute; left: -4%; top: 50%; width: 108%; height: 14px; margin-top: -7px; background: #ff3b30; border-radius: 7px; transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 20px rgba(255,59,48,.9); }
+
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="6.7" data-width="1080" data-height="1920">
-      <div id="cam">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
 <div id="bp0" class="bp" style="left:614px;top:823px;width:5.9px;height:5.9px;opacity:0.30"></div>
 <div id="bp1" class="bp" style="left:700px;top:308px;width:5.6px;height:5.6px;opacity:0.36"></div>
 <div id="bp2" class="bp" style="left:1056px;top:86px;width:7.3px;height:7.3px;opacity:0.50"></div>
@@ -60,13 +64,53 @@
 <div id="bp33" class="bp" style="left:890px;top:31px;width:4.6px;height:4.6px;opacity:0.36"></div>
 <div id="g1" class="glow" style="left:-300px;top:150px"></div>
 <div id="g2" class="glow" style="left:480px;top:1000px"></div>
-      <div id="r0" class="ctr fino">um x1 onde você</div>
-      <div id="r1" class="ctr"><span class="gig" style="font-size:96px">NÃO PRECISA DE</span></div>
-      <div id="ri0" class="rw"><span class="gig" style="font-size:170px">MIRA</span><div id="rx0" class="x"></div></div>
-      <div id="ri1" class="rw"><span class="gig" style="font-size:170px">SENSE</span><div id="rx1" class="x"></div></div>
-      <div id="ri2" class="rw"><span class="gig" style="font-size:170px">TIME BOM</span><div id="rx2" class="x"></div></div>
-      <div id="ri3" class="rw"><span class="gig" style="font-size:120px">DUO QUE ENTREGA</span><div id="rx3" class="x"></div></div>
-      </div>
+
+<div id="kb0" class="kb" style="top:760px">
+<div class="kl ctr" style="position:relative">
+<span id="w2626" class="kw" style="font-size:76px">onde</span>
+<span id="w2674" class="kw" style="font-size:76px">você</span>
+<span id="w2698" class="kw" style="font-size:76px">não</span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w2714" class="kw" style="font-size:76px">precisa</span>
+<span id="w2744" class="kw" style="font-size:76px">de</span>
+<span id="w2768" class="kw k" style="font-size:140px">MIRA,<div class="kx"></div></span>
+</div>
+</div>
+<div id="kb1" class="kb" style="top:760px">
+<div class="kl ctr" style="position:relative">
+<span id="w2816" class="kw" style="font-size:76px">nem</span>
+<span id="w2846" class="kw" style="font-size:76px">de</span>
+<span id="w2864" class="kw k" style="font-size:140px">SENSE,<div class="kx"></div></span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w2924" class="kw" style="font-size:76px">nem</span>
+<span id="w2958" class="kw" style="font-size:76px">de</span>
+<span id="w2974" class="kw k" style="font-size:140px">TIME<div class="kx"></div></span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:760px">
+<div class="kl ctr" style="position:relative">
+<span id="w2994" class="kw k" style="font-size:140px">BOM,<div class="kx"></div></span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w3036" class="kw" style="font-size:76px">nem</span>
+<span id="w3082" class="kw" style="font-size:76px">de</span>
+<span id="w3096" class="kw" style="font-size:76px">um</span>
+</div>
+</div>
+<div id="kb3" class="kb" style="top:760px">
+<div class="kl ctr" style="position:relative">
+<span id="w3106" class="kw k" style="font-size:140px">DUO<div class="kx"></div></span>
+<span id="w3134" class="kw" style="font-size:76px">que</span>
+<span id="w3152" class="kw k" style="font-size:140px">ENTREGA<div class="kx"></div></span>
+</div>
+<div class="kl ctr" style="position:relative">
+<span id="w3190" class="kw" style="font-size:76px">a</span>
+<span id="w3192" class="kw" style="font-size:76px">partida.</span>
+</div>
+</div>
+      </div></div>
     </div>
     <script>
       document.querySelectorAll(".ctr, .rw").forEach(el => {
@@ -112,19 +156,47 @@ tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -170, x: 28, duration: 6.7, ease: "none"
 tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -372, x: 9, duration: 6.7, ease: "none" }, 0);
 tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 6.7, ease: "sine.inOut" }, 0);
 tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 6.7, ease: "sine.inOut" }, 0);
-tl.fromTo("#r0", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.05);
-tl.fromTo("#r1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.25);
-tl.fromTo("#ri0", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 1.43);
-tl.fromTo("#rx0", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 2.00);
-tl.to("#ri0", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 2.39);
-tl.fromTo("#ri1", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 2.39);
-tl.fromTo("#rx1", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 2.96);
-tl.to("#ri1", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 3.49);
-tl.fromTo("#ri2", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 3.49);
-tl.fromTo("#rx2", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 4.06);
-tl.to("#ri2", { x: -1100, filter: "blur(18px)", duration: 0.32, ease: "power3.in" }, 4.81);
-tl.fromTo("#ri3", { x: 1100, opacity: 1, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 4.81);
-tl.fromTo("#rx3", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power2.out" }, 5.38);
+
+tl.fromTo("#w2626", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.41000000000000003);
+tl.fromTo("#w2674", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.8899999999999999);
+tl.fromTo("#w2698", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.13);
+tl.fromTo("#w2714", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.29);
+tl.fromTo("#w2744", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.5899999999999999);
+tl.fromTo("#w2768", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 1.8299999999999998);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 1.8299999999999998);
+tl.fromTo("#w2768 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 2.3);
+tl.to("#kb0", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 2.1599999999999997);
+tl.fromTo("#kb0", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 0.41000000000000003);
+tl.fromTo("#w2816", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.31);
+tl.fromTo("#w2846", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.6100000000000003);
+tl.fromTo("#w2864", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 2.79);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 2.79);
+tl.fromTo("#w2864 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 3.24);
+tl.fromTo("#w2924", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.39);
+tl.fromTo("#w2958", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.73);
+tl.fromTo("#w2974", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 3.89);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 3.89);
+tl.fromTo("#w2974 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 4.159999999999999);
+tl.to("#kb1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 3.9399999999999995);
+tl.fromTo("#kb1", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 2.31);
+tl.fromTo("#w2994", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 4.09);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 4.09);
+tl.fromTo("#w2994 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 4.4399999999999995);
+tl.fromTo("#w3036", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.51);
+tl.fromTo("#w3082", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.97);
+tl.fromTo("#w3096", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.11);
+tl.to("#kb2", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.15, ease: "power2.in" }, 5.06);
+tl.fromTo("#kb2", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 4.09);
+tl.fromTo("#w3106", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 5.21);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 5.21);
+tl.fromTo("#w3106 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 5.56);
+tl.fromTo("#w3134", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.49);
+tl.fromTo("#w3152", { opacity: 0, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 5.67);
+tl.to("#punch", { keyframes: [{ scale: 1.035, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.22, ease: "power2.inOut" }] }, 5.67);
+tl.fromTo("#w3152 .kx", { scaleX: 0 }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, 6.119999999999999);
+tl.fromTo("#w3190", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.05);
+tl.fromTo("#w3192", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.07);
+tl.fromTo("#kb3", { scale: 1 }, { scale: 1.04, duration: 2.5, ease: "sine.out" }, 5.21);
       tl.to({}, { duration: 0.01 }, 6.69);
       window.__timelines["main"] = tl;
     </script>
