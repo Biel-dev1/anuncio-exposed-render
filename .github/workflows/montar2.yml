@@ -1,0 +1,25 @@
+name: montar v2
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: "id do run das cenas", required: true}
+permissions: {contents: read, actions: read}
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - id: ff
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        continue-on-error: true
+      - if: steps.ff.outcome == 'failure'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {pattern: "v2-*", path: saida, merge-multiple: true, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - run: ls -la saida && ffmpeg -version | head -1 && python3 montar2.py
+      - uses: actions/upload-artifact@v4
+        with: {name: anuncio-v2, path: "saida/anuncio-exposed.mp4", retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: narrada-v2, path: "saida/narrada*.mp4", retention-days: 1}
