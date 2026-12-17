@@ -17,7 +17,7 @@
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
     .kb { position: absolute; left: 0; width: 1080px; }
-    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.2; margin-bottom: 10px; }
     .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
     .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
     .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
@@ -44,26 +44,26 @@
       <div id="co7" class="co" style="left:705px"></div>
       <div id="co8" class="co" style="left:780px"></div>
       <div id="co9" class="co" style="left:855px"></div>
-<div id="kb0" class="kb" style="top:120px">
+<div id="kb0" class="kb" style="top:200px">
 <div class="kl ctr" style="position:relative">
-<span id="w1422" class="kw" style="font-size:58px">Isso</span>
-<span id="w1474" class="kw" style="font-size:58px">quando</span>
-<span id="w1502" class="kw" style="font-size:58px">o</span>
+<span id="w1422" class="kw" style="font-size:52px">Isso</span>
+<span id="w1474" class="kw" style="font-size:52px">quando</span>
+<span id="w1502" class="kw" style="font-size:52px">o</span>
 </div>
 <div class="kl ctr" style="position:relative">
-<span id="w1516" class="kw k" style="font-size:96px">ADM</span>
-<span id="w1548" class="kw" style="font-size:58px">não</span>
-<span id="w1562" class="kw k r" style="font-size:96px">SOME</span>
+<span id="w1516" class="kw k" style="font-size:86px">ADM</span>
+<span id="w1548" class="kw" style="font-size:52px">não</span>
+<span id="w1562" class="kw k r" style="font-size:86px">SOME</span>
 </div>
 </div>
-<div id="kb1" class="kb" style="top:120px">
+<div id="kb1" class="kb" style="top:200px">
 <div class="kl ctr" style="position:relative">
-<span id="w1598" class="kw" style="font-size:58px">com</span>
-<span id="w1618" class="kw" style="font-size:58px">o</span>
-<span id="w1622" class="kw" style="font-size:58px">seu</span>
+<span id="w1598" class="kw" style="font-size:52px">com</span>
+<span id="w1618" class="kw" style="font-size:52px">o</span>
+<span id="w1622" class="kw" style="font-size:52px">seu</span>
 </div>
 <div class="kl ctr" style="position:relative">
-<span id="w1639" class="kw k r" style="font-size:96px">DINHEIRO.</span>
+<span id="w1639" class="kw k r" style="font-size:86px">DINHEIRO.</span>
 </div>
 </div>
       </div></div>
@@ -73,21 +73,22 @@
         const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w;
         [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; });
       });
+      document.fonts && document.fonts.ready.then(() => document.querySelectorAll(".ctr, .rw").forEach(el => { const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w; [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; }); }));
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 3.1, ease: "sine.inOut" }, 0);
 
 tl.fromTo("#card", { scale: 0.94 }, { scale: 1.02, duration: 9, ease: "sine.out" }, 0);
-tl.fromTo("#co0", { opacity: 1, y: 0, rotation: 0 }, { y: 700, rotation: -150, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
-tl.fromTo("#co1", { opacity: 1, y: 0, rotation: 0 }, { y: 737, rotation: -77, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
-tl.fromTo("#co2", { opacity: 1, y: 0, rotation: 0 }, { y: 774, rotation: -4, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.68);
-tl.fromTo("#co3", { opacity: 1, y: 0, rotation: 0 }, { y: 811, rotation: 69, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.72);
-tl.fromTo("#co4", { opacity: 1, y: 0, rotation: 0 }, { y: 848, rotation: 142, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
-tl.fromTo("#co5", { opacity: 1, y: 0, rotation: 0 }, { y: 885, rotation: -85, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
-tl.fromTo("#co6", { opacity: 1, y: 0, rotation: 0 }, { y: 722, rotation: -12, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.68);
-tl.fromTo("#co7", { opacity: 1, y: 0, rotation: 0 }, { y: 759, rotation: 61, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.72);
-tl.fromTo("#co8", { opacity: 1, y: 0, rotation: 0 }, { y: 796, rotation: 134, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
-tl.fromTo("#co9", { opacity: 1, y: 0, rotation: 0 }, { y: 833, rotation: -93, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
+tl.set("#co0", { opacity: 1 }, 2.60); tl.to("#co0", { y: 700, rotation: -150, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
+tl.set("#co1", { opacity: 1 }, 2.64); tl.to("#co1", { y: 737, rotation: -77, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
+tl.set("#co2", { opacity: 1 }, 2.68); tl.to("#co2", { y: 774, rotation: -4, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.68);
+tl.set("#co3", { opacity: 1 }, 2.72); tl.to("#co3", { y: 811, rotation: 69, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.72);
+tl.set("#co4", { opacity: 1 }, 2.60); tl.to("#co4", { y: 848, rotation: 142, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
+tl.set("#co5", { opacity: 1 }, 2.64); tl.to("#co5", { y: 885, rotation: -85, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
+tl.set("#co6", { opacity: 1 }, 2.68); tl.to("#co6", { y: 722, rotation: -12, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.68);
+tl.set("#co7", { opacity: 1 }, 2.72); tl.to("#co7", { y: 759, rotation: 61, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.72);
+tl.set("#co8", { opacity: 1 }, 2.60); tl.to("#co8", { y: 796, rotation: 134, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.60);
+tl.set("#co9", { opacity: 1 }, 2.64); tl.to("#co9", { y: 833, rotation: -93, opacity: 0, duration: 0.6, ease: "power2.in" }, 2.64);
 tl.fromTo("#w1422", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.37);
 tl.fromTo("#w1474", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.8899999999999999);
 tl.fromTo("#w1502", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.17);

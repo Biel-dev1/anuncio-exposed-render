@@ -17,7 +17,7 @@
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
     .kb { position: absolute; left: 0; width: 1080px; }
-    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.2; margin-bottom: 10px; }
     .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
     .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
     .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
@@ -69,17 +69,17 @@
       <div id="ec" class="ctr"><svg class="crown" viewBox="0 0 200 130" width="230" height="150"><defs><linearGradient id="CRG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2bd4c"/><stop offset="1" stop-color="#9c7a22"/></linearGradient></defs><path d="M10 40 L55 80 L100 10 L145 80 L190 40 L170 115 L30 115 Z" fill="url(#CRG)" stroke="#3d2b0c" stroke-width="4"/><circle cx="10" cy="38" r="10" fill="url(#CRG)"/><circle cx="100" cy="10" r="10" fill="url(#CRG)"/><circle cx="190" cy="38" r="10" fill="url(#CRG)"/></svg></div>
 <div id="kb0" class="kb" style="top:700px">
 <div class="kl ctr" style="position:relative">
-<span id="w3252" class="kw" style="font-size:76px">Sim,</span>
+<span id="w3252" class="kw" style="font-size:68px">Sim,</span>
 </div>
 <div class="kl ctr" style="position:relative">
-<span id="w3322" class="kw" style="font-size:76px">ele</span>
-<span id="w3372" class="kw k" style="font-size:140px">EXISTE.</span>
+<span id="w3322" class="kw" style="font-size:68px">ele</span>
+<span id="w3372" class="kw k" style="font-size:118px">EXISTE.</span>
 </div>
 </div>
 <div id="kb1" class="kb" style="top:700px">
 <div class="kl ctr" style="position:relative">
-<span id="w3442" class="kw" style="font-size:76px">Ele</span>
-<span id="w3478" class="kw k" style="font-size:140px">EXISTE.</span>
+<span id="w3442" class="kw" style="font-size:68px">Ele</span>
+<span id="w3478" class="kw k" style="font-size:118px">EXISTE.</span>
 </div>
 </div>
       </div></div>
@@ -89,6 +89,7 @@
         const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w;
         [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; });
       });
+      document.fonts && document.fonts.ready.then(() => document.querySelectorAll(".ctr, .rw").forEach(el => { const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w; [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; }); }));
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 3.5, ease: "sine.inOut" }, 0);

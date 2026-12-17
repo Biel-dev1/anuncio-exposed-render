@@ -17,7 +17,7 @@
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
     .kb { position: absolute; left: 0; width: 1080px; }
-    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.08; }
+    .kl { position: relative; display: block; width: 1080px; text-align: center; white-space: nowrap; line-height: 1.2; margin-bottom: 10px; }
     .kw { display: inline-block; margin: 0 .14em; position: relative; font-weight: 800; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 2px #000; opacity: 0; }
     .kw.k { font-weight: 900; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 5px 0 #3d2b0c) drop-shadow(0 0 22px rgba(243,215,122,.5)); }
     .kw.r { font-weight: 900; color: #ff3b30; background: none; filter: none; text-shadow: 0 0 26px rgba(255,59,48,.7), 0 5px 0 #4a0d08; }
@@ -35,38 +35,38 @@
       <video id="bgv" class="clip" src="assets/org_obscuro_2026-12-16-22-52-30_1797472350291.mp4" data-start="0" data-media-start="12.680" data-track-index="0" muted playsinline></video>
       <div id="card"><video id="fv" class="clip" src="assets/org_obscuro_2026-12-16-22-52-30_1797472350291.mp4" data-start="0" data-media-start="12.680" data-track-index="1" muted playsinline></video></div>
 
-<div id="kb0" class="kb" style="top:120px">
+<div id="kb0" class="kb" style="top:200px">
 <div class="kl ctr" style="position:relative">
-<span id="w874" class="kw" style="font-size:58px">Ou</span>
-<span id="w926" class="kw k" style="font-size:96px">PIOR,</span>
-</div>
-<div class="kl ctr" style="position:relative">
-<span id="w968" class="kw" style="font-size:58px">o</span>
-<span id="w1002" class="kw k" style="font-size:96px">HACKUDO</span>
-<span id="w1046" class="kw" style="font-size:58px">é</span>
-</div>
-</div>
-<div id="kb1" class="kb" style="top:120px">
-<div class="kl ctr" style="position:relative">
-<span id="w1066" class="kw k" style="font-size:96px">AMIGO</span>
-<span id="w1098" class="kw" style="font-size:58px">do</span>
-<span id="w1120" class="kw k" style="font-size:96px">ADM</span>
+<span id="w874" class="kw" style="font-size:52px">Ou</span>
+<span id="w926" class="kw k" style="font-size:86px">PIOR,</span>
 </div>
 <div class="kl ctr" style="position:relative">
-<span id="w1170" class="kw" style="font-size:58px">e</span>
-<span id="w1184" class="kw" style="font-size:58px">de</span>
-<span id="w1214" class="kw k" style="font-size:96px">REPENTE</span>
+<span id="w968" class="kw" style="font-size:52px">o</span>
+<span id="w1002" class="kw k" style="font-size:86px">HACKUDO</span>
+<span id="w1046" class="kw" style="font-size:52px">é</span>
 </div>
 </div>
-<div id="kb2" class="kb" style="top:120px">
+<div id="kb1" class="kb" style="top:200px">
 <div class="kl ctr" style="position:relative">
-<span id="w1248" class="kw" style="font-size:58px">ele</span>
-<span id="w1270" class="kw" style="font-size:58px">tá...</span>
+<span id="w1066" class="kw k" style="font-size:86px">AMIGO</span>
+<span id="w1098" class="kw" style="font-size:52px">do</span>
+<span id="w1120" class="kw k" style="font-size:86px">ADM</span>
 </div>
-</div>
-<div id="kb3" class="kb" style="top:120px">
 <div class="kl ctr" style="position:relative">
-<span id="w1318" class="kw k" style="font-size:96px">LIMPO.</span>
+<span id="w1170" class="kw" style="font-size:52px">e</span>
+<span id="w1184" class="kw" style="font-size:52px">de</span>
+<span id="w1214" class="kw k" style="font-size:86px">REPENTE</span>
+</div>
+</div>
+<div id="kb2" class="kb" style="top:200px">
+<div class="kl ctr" style="position:relative">
+<span id="w1248" class="kw" style="font-size:52px">ele</span>
+<span id="w1270" class="kw" style="font-size:52px">tá...</span>
+</div>
+</div>
+<div id="kb3" class="kb" style="top:200px">
+<div class="kl ctr" style="position:relative">
+<span id="w1318" class="kw k" style="font-size:86px">LIMPO.</span>
 </div>
 </div>
       </div></div>
@@ -76,6 +76,7 @@
         const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w;
         [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; });
       });
+      document.fonts && document.fonts.ready.then(() => document.querySelectorAll(".ctr, .rw").forEach(el => { const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w; [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; }); }));
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 5.86, ease: "sine.inOut" }, 0);
