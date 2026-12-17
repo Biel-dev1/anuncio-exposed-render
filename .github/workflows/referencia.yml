@@ -1,0 +1,17 @@
+name: baixar referencia
+on:
+  workflow_dispatch:
+    inputs:
+      url: {required: true}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q yt-dlp faster-whisper
+      - env: {URL: "${{ inputs.url }}"}
+        run: mkdir -p saida && yt-dlp -f "bv*[height<=480]+ba/b[height<=480]/b" --merge-output-format mp4 -o saida/ref.mp4 "$URL" && ls -la saida
+      - run: python3 transcrever.py saida/ref.mp4 0 medium && ls saida
+      - uses: actions/upload-artifact@v4
+        with: {name: referencia, path: "saida/*", retention-days: 1}
