@@ -1,0 +1,14 @@
+name: transcrever (varios PCs)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        f: [dapazz027, org.hydra000, orgwolze_, org_obscuro, shelbygmbr, Screen_Recording]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper
+      - run: mkdir -p saida && python3 transcrever.py anexos/${{ matrix.f }}*.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "t-${{ matrix.f }}", path: saida/*.json, retention-days: 3}
