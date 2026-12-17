@@ -12,7 +12,7 @@
     .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
     .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
     .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
-    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
@@ -107,6 +107,10 @@
       </div>
     </div>
     <script>
+      document.querySelectorAll(".ctr, .rw").forEach(el => {
+        const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w;
+        [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; });
+      });
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 7.28, ease: "sine.inOut" }, 0);

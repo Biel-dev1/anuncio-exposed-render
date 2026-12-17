@@ -12,7 +12,7 @@
     .fino { font-weight: 300; color: #fff; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.9); }
     .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
     .red { font-weight: 900; color: #ff3b30; text-shadow: 0 0 30px rgba(255,59,48,.7), 0 6px 0 #4a0d08; }
-    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
     .lt { display: inline-block; }
     .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
     .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
@@ -78,6 +78,10 @@
       </div>
     </div>
     <script>
+      document.querySelectorAll(".ctr, .rw").forEach(el => {
+        const rg = document.createRange(); rg.selectNodeContents(el); const w = rg.getBoundingClientRect().width; if (w <= 1000) return; const r = 1000 / w;
+        [el, ...el.querySelectorAll("*")].forEach(n => { if (n === el || n.style.fontSize) n.style.fontSize = (parseFloat(getComputedStyle(n).fontSize) * r).toFixed(1) + "px"; });
+      });
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 6.3, ease: "sine.inOut" }, 0);
@@ -117,15 +121,15 @@ tl.fromTo("#bp32", { y: 0, x: 0 }, { y: -185, x: 26, duration: 6.3, ease: "none"
 tl.fromTo("#bp33", { y: 0, x: 0 }, { y: -233, x: 31, duration: 6.3, ease: "none" }, 0);
 tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 6.3, ease: "sine.inOut" }, 0);
 tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 6.3, ease: "sine.inOut" }, 0);
-tl.fromTo("#dm0", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.2);
-{ const L = gsap.utils.toArray("#dt0 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 1.3 + i * 0.45 / L.length)); }
+tl.fromTo("#dm0", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.55);
+{ const L = gsap.utils.toArray("#dt0 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 0.65 + i * 0.45 / L.length)); }
 tl.fromTo("#dm1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.1);
 { const L = gsap.utils.toArray("#dt1 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 2.2 + i * 0.45 / L.length)); }
 tl.fromTo("#dm2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.8);
 { const L = gsap.utils.toArray("#dt2 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 2.9 + i * 0.45 / L.length)); }
 tl.fromTo("#dm3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 4.0);
 { const L = gsap.utils.toArray("#dt3 .lt"); L.forEach((el, i) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.08, ease: "power2.out" }, 4.1 + i * 0.45 / L.length)); }
-tl.fromTo("#dc1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.9);
+tl.fromTo("#dc1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 0.1);
 tl.fromTo("#dc", { y: 40 }, { y: -60, duration: 6.3, ease: "sine.inOut" }, 0);
 tl.fromTo("#dw", { opacity: 0, scale: 2.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.18, ease: "power4.in" }, 4.5);tl.fromTo("#cam", { x: 0, y: 0 }, { keyframes: [{ x: -14, y: 8, duration: 0.04 }, { x: 12, y: -8, duration: 0.04 }, { x: -6, y: 4, duration: 0.04 }, { x: 0, y: 0, duration: 0.04 }] }, 4.68);
       tl.to({}, { duration: 0.01 }, 6.29);
