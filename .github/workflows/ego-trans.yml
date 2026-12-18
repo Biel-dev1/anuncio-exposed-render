@@ -1,0 +1,11 @@
+name: ego - transcrever narracao
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper
+      - run: mkdir -p saida && python3 transcrever.py ego/narracao-gabriel.mp3 0 large-v3
+      - uses: actions/upload-artifact@v4
+        with: {name: "ego-trans", path: saida/*.json, retention-days: 3}
