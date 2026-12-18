@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    .av { position: absolute; border-radius: 50%; background-size: cover; background-position: center; }
+    .eu { background-image: url(assets/img/av_dono.jpg); border: 10px solid #e2bd4c; box-shadow: 0 0 60px rgba(243,215,122,.55), 0 20px 50px rgba(0,0,0,.7); }
+    .ele { background-image: url(assets/img/av_shark.jpg); border: 10px solid #ff5a4a; box-shadow: 0 0 60px rgba(255,90,74,.45), 0 20px 50px rgba(0,0,0,.7); }
+    .phone { position: absolute; width: 600px; height: 1300px; border-radius: 64px; overflow: hidden; border: 8px solid #d4af37; background: #000; box-shadow: 0 40px 120px rgba(0,0,0,.9), 0 0 70px rgba(212,175,55,.35); }
+    .phone img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .rip { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 8px solid #fff3c4; box-shadow: 0 0 30px rgba(243,215,122,.9); opacity: 0; }
+    .tb { position: absolute; width: 600px; height: 600px; }
+    .tile { position: absolute; width: 108px; height: 108px; border-radius: 12px; background: linear-gradient(160deg,#4a3d22 0%,#2a2214 60%,#1a150c 100%); border: 3px solid rgba(243,215,122,.55); box-shadow: inset 0 2px 0 rgba(255,240,190,.25); }
+    .tile.r { border-color: rgba(255,90,74,.6); }
+    .ok { position: absolute; width: 108px; height: 108px; border-radius: 12px; background: #0d0b07; border: 3px solid rgba(46,204,113,.8); box-shadow: 0 0 24px rgba(46,204,113,.5); opacity: 0; }
+    .ok:after { content: ""; position: absolute; left: 34px; top: 34px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #2ecc71, #157a43); }
+    .mn { position: absolute; width: 108px; height: 108px; opacity: 0; filter: drop-shadow(0 0 14px rgba(243,215,122,.8)); }
+    .boom { position: absolute; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffb020 35%, #ff3b30 65%, rgba(255,59,48,0) 72%); opacity: 0; }
+    .cf { position: absolute; width: 18px; height: 30px; border-radius: 4px; }
+    .co { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3c4, #d4af37 55%, #7a5c14); border: 3px solid #5a4310; opacity: 0; }
+    #a1 { left: 100px; top: 760px; width: 360px; height: 360px; } #a2 { left: 620px; top: 760px; width: 360px; height: 360px; }
+    #cr { position: absolute; left: 160px; top: 600px; width: 240px; } #cr svg { width: 240px; height: 156px; }
+    #vs { top: 820px; font-size: 220px; opacity: 0; }
+    #rays { position: absolute; left: 190px; top: 590px; width: 700px; height: 700px; border-radius: 50%; background: repeating-conic-gradient(rgba(243,215,122,.5) 0 6deg, rgba(243,215,122,0) 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); mask: radial-gradient(circle, #000 10%, rgba(0,0,0,0) 68%); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="1080" data-height="1920">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
+<div id="bp0" class="bp" style="left:289px;top:1316px;width:6.4px;height:6.4px;opacity:0.62"></div>
+<div id="bp1" class="bp" style="left:173px;top:432px;width:6.7px;height:6.7px;opacity:0.27"></div>
+<div id="bp2" class="bp" style="left:326px;top:829px;width:7.2px;height:7.2px;opacity:0.50"></div>
+<div id="bp3" class="bp" style="left:173px;top:1673px;width:7.0px;height:7.0px;opacity:0.60"></div>
+<div id="bp4" class="bp" style="left:1007px;top:1524px;width:4.3px;height:4.3px;opacity:0.62"></div>
+<div id="bp5" class="bp" style="left:607px;top:825px;width:4.8px;height:4.8px;opacity:0.41"></div>
+<div id="bp6" class="bp" style="left:872px;top:1533px;width:7.9px;height:7.9px;opacity:0.55"></div>
+<div id="bp7" class="bp" style="left:160px;top:1299px;width:5.2px;height:5.2px;opacity:0.29"></div>
+<div id="bp8" class="bp" style="left:283px;top:882px;width:6.0px;height:6.0px;opacity:0.40"></div>
+<div id="bp9" class="bp" style="left:265px;top:453px;width:4.0px;height:4.0px;opacity:0.38"></div>
+<div id="bp10" class="bp" style="left:1012px;top:748px;width:6.6px;height:6.6px;opacity:0.67"></div>
+<div id="bp11" class="bp" style="left:858px;top:1609px;width:6.2px;height:6.2px;opacity:0.28"></div>
+<div id="bp12" class="bp" style="left:942px;top:1542px;width:4.0px;height:4.0px;opacity:0.63"></div>
+<div id="bp13" class="bp" style="left:162px;top:1865px;width:6.0px;height:6.0px;opacity:0.56"></div>
+<div id="bp14" class="bp" style="left:624px;top:1135px;width:4.8px;height:4.8px;opacity:0.56"></div>
+<div id="bp15" class="bp" style="left:191px;top:1313px;width:3.6px;height:3.6px;opacity:0.31"></div>
+<div id="bp16" class="bp" style="left:598px;top:1043px;width:3.2px;height:3.2px;opacity:0.42"></div>
+<div id="bp17" class="bp" style="left:23px;top:1916px;width:3.6px;height:3.6px;opacity:0.35"></div>
+<div id="bp18" class="bp" style="left:101px;top:902px;width:4.8px;height:4.8px;opacity:0.62"></div>
+<div id="bp19" class="bp" style="left:536px;top:1862px;width:5.6px;height:5.6px;opacity:0.44"></div>
+<div id="bp20" class="bp" style="left:53px;top:963px;width:7.6px;height:7.6px;opacity:0.57"></div>
+<div id="bp21" class="bp" style="left:903px;top:496px;width:5.9px;height:5.9px;opacity:0.38"></div>
+<div id="bp22" class="bp" style="left:232px;top:674px;width:3.2px;height:3.2px;opacity:0.40"></div>
+<div id="bp23" class="bp" style="left:644px;top:8px;width:6.9px;height:6.9px;opacity:0.30"></div>
+<div id="bp24" class="bp" style="left:366px;top:556px;width:5.2px;height:5.2px;opacity:0.27"></div>
+<div id="bp25" class="bp" style="left:876px;top:419px;width:4.5px;height:4.5px;opacity:0.39"></div>
+<div id="bp26" class="bp" style="left:395px;top:848px;width:7.4px;height:7.4px;opacity:0.69"></div>
+<div id="bp27" class="bp" style="left:155px;top:1543px;width:4.6px;height:4.6px;opacity:0.65"></div>
+<div id="bp28" class="bp" style="left:25px;top:476px;width:7.3px;height:7.3px;opacity:0.27"></div>
+<div id="bp29" class="bp" style="left:379px;top:1539px;width:4.1px;height:4.1px;opacity:0.56"></div>
+<div id="g1" class="glow" style="left:-300px;top:150px"></div>
+<div id="g2" class="glow" style="left:480px;top:1000px"></div>
+      <div id="rays"></div><div id="a1" class="av eu"></div><div id="a2" class="av ele"></div><div id="cr"><svg viewBox="0 0 200 130" width="230" height="150"><defs><linearGradient id="CRG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2bd4c"/><stop offset="1" stop-color="#9c7a22"/></linearGradient></defs><path d="M10 40 L55 80 L100 10 L145 80 L190 40 L170 115 L30 115 Z" fill="url(#CRG)" stroke="#3d2b0c" stroke-width="4"/><circle cx="10" cy="38" r="10" fill="url(#CRG)"/><circle cx="100" cy="10" r="10" fill="url(#CRG)"/><circle cx="190" cy="38" r="10" fill="url(#CRG)"/></svg></div>
+      <div id="vs" class="ctr"><span class="gig">VS</span></div>
+      </div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 3.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#bp0", { y: 0, x: 0 }, { y: -206, x: -22, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp1", { y: 0, x: 0 }, { y: -309, x: -23, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp2", { y: 0, x: 0 }, { y: -154, x: -18, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp3", { y: 0, x: 0 }, { y: -398, x: 20, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp4", { y: 0, x: 0 }, { y: -296, x: 20, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp5", { y: 0, x: 0 }, { y: -244, x: -31, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp6", { y: 0, x: 0 }, { y: -316, x: 20, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp7", { y: 0, x: 0 }, { y: -211, x: 2, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp8", { y: 0, x: 0 }, { y: -189, x: -1, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp9", { y: 0, x: 0 }, { y: -172, x: 12, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp10", { y: 0, x: 0 }, { y: -163, x: -29, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp11", { y: 0, x: 0 }, { y: -274, x: 29, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp12", { y: 0, x: 0 }, { y: -262, x: 17, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp13", { y: 0, x: 0 }, { y: -214, x: 9, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp14", { y: 0, x: 0 }, { y: -252, x: -16, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp15", { y: 0, x: 0 }, { y: -171, x: 11, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp16", { y: 0, x: 0 }, { y: -253, x: -33, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp17", { y: 0, x: 0 }, { y: -231, x: 8, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp18", { y: 0, x: 0 }, { y: -152, x: -13, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp19", { y: 0, x: 0 }, { y: -351, x: -16, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp20", { y: 0, x: 0 }, { y: -227, x: 15, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp21", { y: 0, x: 0 }, { y: -223, x: -17, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp22", { y: 0, x: 0 }, { y: -176, x: 21, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp23", { y: 0, x: 0 }, { y: -294, x: 4, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp24", { y: 0, x: 0 }, { y: -409, x: -31, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp25", { y: 0, x: 0 }, { y: -160, x: -30, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp26", { y: 0, x: 0 }, { y: -163, x: 3, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp27", { y: 0, x: 0 }, { y: -314, x: -30, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp28", { y: 0, x: 0 }, { y: -294, x: -10, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#bp29", { y: 0, x: 0 }, { y: -350, x: 35, duration: 3.2, ease: "none" }, 0);
+tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 3.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 3.2, ease: "sine.inOut" }, 0);
+tl.fromTo("#a1", { x: -500 }, { x: 0, duration: 0.45, ease: "power4.out" }, 0.05);
+tl.fromTo("#a2", { x: 500 }, { x: 0, duration: 0.45, ease: "power4.out" }, 0.15);
+tl.fromTo("#cr", { x: -500 }, { x: 0, duration: 0.45, ease: "power4.out" }, 0.05);
+tl.to("#cr", { y: 700, rotation: 120, opacity: 0, duration: 0.7, ease: "power2.in" }, 1.1);
+tl.fromTo("#vs", { scale: 3.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power4.in" }, 2.55);
+tl.fromTo("#rays", { opacity: 0, scale: 0.3, rotation: 0 }, { opacity: 1, scale: 1.2, rotation: 60, duration: 0.6, ease: "power3.out" }, 2.75);
+tl.fromTo("#a1, #a2", { x: 0 }, { keyframes: [{ x: -18, duration: .04 }, { x: 15, duration: .04 }, { x: -9, duration: .04 }, { x: 0, duration: .04 }] }, 2.75);
+      tl.to({}, { duration: 0.01 }, 3.1900000000000004);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

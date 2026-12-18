@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070604; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Montserrat, sans-serif; background: #070604; }
+    #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .gig { font-weight: 900; line-height: .95; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 0 #3d2b0c) drop-shadow(0 0 26px rgba(243,215,122,.55)); }
+    .ctr { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; }
+    .bp { position: absolute; border-radius: 50%; background: #f3d77a; box-shadow: 0 0 12px 3px rgba(243,215,122,.7); }
+    .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(212,175,55,.22) 0%, rgba(212,175,55,0) 65%); }
+    .av { position: absolute; border-radius: 50%; background-size: cover; background-position: center; }
+    .eu { background-image: url(assets/img/av_dono.jpg); border: 10px solid #e2bd4c; box-shadow: 0 0 60px rgba(243,215,122,.55), 0 20px 50px rgba(0,0,0,.7); }
+    .ele { background-image: url(assets/img/av_shark.jpg); border: 10px solid #ff5a4a; box-shadow: 0 0 60px rgba(255,90,74,.45), 0 20px 50px rgba(0,0,0,.7); }
+    .phone { position: absolute; width: 600px; height: 1300px; border-radius: 64px; overflow: hidden; border: 8px solid #d4af37; background: #000; box-shadow: 0 40px 120px rgba(0,0,0,.9), 0 0 70px rgba(212,175,55,.35); }
+    .phone img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    .rip { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 8px solid #fff3c4; box-shadow: 0 0 30px rgba(243,215,122,.9); opacity: 0; }
+    .tb { position: absolute; width: 600px; height: 600px; }
+    .tile { position: absolute; width: 108px; height: 108px; border-radius: 12px; background: linear-gradient(160deg,#4a3d22 0%,#2a2214 60%,#1a150c 100%); border: 3px solid rgba(243,215,122,.55); box-shadow: inset 0 2px 0 rgba(255,240,190,.25); }
+    .tile.r { border-color: rgba(255,90,74,.6); }
+    .ok { position: absolute; width: 108px; height: 108px; border-radius: 12px; background: #0d0b07; border: 3px solid rgba(46,204,113,.8); box-shadow: 0 0 24px rgba(46,204,113,.5); opacity: 0; }
+    .ok:after { content: ""; position: absolute; left: 34px; top: 34px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #2ecc71, #157a43); }
+    .mn { position: absolute; width: 108px; height: 108px; opacity: 0; filter: drop-shadow(0 0 14px rgba(243,215,122,.8)); }
+    .boom { position: absolute; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffb020 35%, #ff3b30 65%, rgba(255,59,48,0) 72%); opacity: 0; }
+    .cf { position: absolute; width: 18px; height: 30px; border-radius: 4px; }
+    .co { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3c4, #d4af37 55%, #7a5c14); border: 3px solid #5a4310; opacity: 0; }
+    #a2 { left: 390px; top: 710px; width: 300px; height: 300px; }
+    .gr { position: absolute; top: 420px; width: 26px; height: 900px; border-radius: 13px; background: linear-gradient(180deg,#fff3c4 0%,#f3d77a 22%,#d4af37 50%,#9c7a22 78%,#e9c766 100%); box-shadow: 0 0 24px rgba(243,215,122,.7); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.25" data-width="1080" data-height="1920">
+      <div id="cam"><div id="punch" style="position:absolute;inset:0">
+<div id="bp0" class="bp" style="left:412px;top:1779px;width:7.2px;height:7.2px;opacity:0.31"></div>
+<div id="bp1" class="bp" style="left:64px;top:1830px;width:4.3px;height:4.3px;opacity:0.35"></div>
+<div id="bp2" class="bp" style="left:149px;top:1318px;width:7.2px;height:7.2px;opacity:0.46"></div>
+<div id="bp3" class="bp" style="left:878px;top:347px;width:4.8px;height:4.8px;opacity:0.43"></div>
+<div id="bp4" class="bp" style="left:681px;top:189px;width:5.9px;height:5.9px;opacity:0.41"></div>
+<div id="bp5" class="bp" style="left:499px;top:135px;width:5.8px;height:5.8px;opacity:0.46"></div>
+<div id="bp6" class="bp" style="left:62px;top:330px;width:7.1px;height:7.1px;opacity:0.31"></div>
+<div id="bp7" class="bp" style="left:473px;top:949px;width:5.5px;height:5.5px;opacity:0.44"></div>
+<div id="bp8" class="bp" style="left:314px;top:92px;width:5.0px;height:5.0px;opacity:0.61"></div>
+<div id="bp9" class="bp" style="left:517px;top:422px;width:6.1px;height:6.1px;opacity:0.38"></div>
+<div id="bp10" class="bp" style="left:116px;top:1314px;width:7.4px;height:7.4px;opacity:0.58"></div>
+<div id="bp11" class="bp" style="left:1009px;top:718px;width:3.8px;height:3.8px;opacity:0.49"></div>
+<div id="bp12" class="bp" style="left:490px;top:583px;width:5.5px;height:5.5px;opacity:0.43"></div>
+<div id="bp13" class="bp" style="left:389px;top:1893px;width:3.6px;height:3.6px;opacity:0.58"></div>
+<div id="bp14" class="bp" style="left:757px;top:1087px;width:6.1px;height:6.1px;opacity:0.31"></div>
+<div id="bp15" class="bp" style="left:289px;top:213px;width:7.1px;height:7.1px;opacity:0.50"></div>
+<div id="bp16" class="bp" style="left:190px;top:1661px;width:4.4px;height:4.4px;opacity:0.67"></div>
+<div id="bp17" class="bp" style="left:445px;top:1856px;width:6.5px;height:6.5px;opacity:0.28"></div>
+<div id="bp18" class="bp" style="left:117px;top:1140px;width:6.5px;height:6.5px;opacity:0.31"></div>
+<div id="bp19" class="bp" style="left:948px;top:329px;width:3.4px;height:3.4px;opacity:0.66"></div>
+<div id="bp20" class="bp" style="left:851px;top:507px;width:6.6px;height:6.6px;opacity:0.55"></div>
+<div id="bp21" class="bp" style="left:321px;top:1548px;width:4.4px;height:4.4px;opacity:0.34"></div>
+<div id="bp22" class="bp" style="left:474px;top:991px;width:3.0px;height:3.0px;opacity:0.34"></div>
+<div id="bp23" class="bp" style="left:375px;top:916px;width:3.3px;height:3.3px;opacity:0.44"></div>
+<div id="bp24" class="bp" style="left:331px;top:603px;width:7.6px;height:7.6px;opacity:0.59"></div>
+<div id="bp25" class="bp" style="left:74px;top:185px;width:3.7px;height:3.7px;opacity:0.49"></div>
+<div id="bp26" class="bp" style="left:933px;top:1287px;width:6.5px;height:6.5px;opacity:0.65"></div>
+<div id="bp27" class="bp" style="left:1035px;top:1745px;width:3.2px;height:3.2px;opacity:0.63"></div>
+<div id="bp28" class="bp" style="left:920px;top:1565px;width:3.2px;height:3.2px;opacity:0.55"></div>
+<div id="bp29" class="bp" style="left:80px;top:1862px;width:3.4px;height:3.4px;opacity:0.24"></div>
+<div id="g1" class="glow" style="left:-300px;top:150px"></div>
+<div id="g2" class="glow" style="left:480px;top:1000px"></div>
+      <div id="a2" class="av ele"></div>
+      <div id="gr0" class="gr" style="left:200px"></div>
+      <div id="gr1" class="gr" style="left:295px"></div>
+      <div id="gr2" class="gr" style="left:390px"></div>
+      <div id="gr3" class="gr" style="left:485px"></div>
+      <div id="gr4" class="gr" style="left:580px"></div>
+      <div id="gr5" class="gr" style="left:675px"></div>
+      <div id="gr6" class="gr" style="left:770px"></div>
+      <div id="gr7" class="gr" style="left:865px"></div>
+      </div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.06, duration: 2.25, ease: "sine.inOut" }, 0);
+tl.fromTo("#bp0", { y: 0, x: 0 }, { y: -412, x: 11, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp1", { y: 0, x: 0 }, { y: -277, x: 7, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp2", { y: 0, x: 0 }, { y: -388, x: 10, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp3", { y: 0, x: 0 }, { y: -181, x: 38, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp4", { y: 0, x: 0 }, { y: -207, x: -27, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp5", { y: 0, x: 0 }, { y: -188, x: 30, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp6", { y: 0, x: 0 }, { y: -277, x: 5, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp7", { y: 0, x: 0 }, { y: -167, x: 25, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp8", { y: 0, x: 0 }, { y: -339, x: -3, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp9", { y: 0, x: 0 }, { y: -169, x: -30, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp10", { y: 0, x: 0 }, { y: -216, x: -28, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp11", { y: 0, x: 0 }, { y: -336, x: 3, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp12", { y: 0, x: 0 }, { y: -354, x: -4, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp13", { y: 0, x: 0 }, { y: -275, x: 24, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp14", { y: 0, x: 0 }, { y: -155, x: 20, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp15", { y: 0, x: 0 }, { y: -160, x: 2, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp16", { y: 0, x: 0 }, { y: -334, x: -34, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp17", { y: 0, x: 0 }, { y: -260, x: -18, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp18", { y: 0, x: 0 }, { y: -316, x: 29, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp19", { y: 0, x: 0 }, { y: -248, x: -27, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp20", { y: 0, x: 0 }, { y: -238, x: -3, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp21", { y: 0, x: 0 }, { y: -407, x: -18, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp22", { y: 0, x: 0 }, { y: -373, x: 38, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp23", { y: 0, x: 0 }, { y: -258, x: 0, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp24", { y: 0, x: 0 }, { y: -258, x: -34, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp25", { y: 0, x: 0 }, { y: -306, x: -30, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp26", { y: 0, x: 0 }, { y: -244, x: 32, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp27", { y: 0, x: 0 }, { y: -445, x: -31, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp28", { y: 0, x: 0 }, { y: -378, x: 20, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#bp29", { y: 0, x: 0 }, { y: -434, x: -2, duration: 2.25, ease: "none" }, 0);
+tl.fromTo("#g1", { x: 0, y: 0 }, { x: 300, y: 200, duration: 2.25, ease: "sine.inOut" }, 0);
+tl.fromTo("#g2", { x: 0, y: 0 }, { x: -360, y: -260, duration: 2.25, ease: "sine.inOut" }, 0);
+tl.fromTo("#a2", { scale: 0.8 }, { scale: 1, duration: 0.3 }, 0.0);
+tl.to("#a2", { x: -300, duration: 0.3, ease: "power2.out" }, 0.15);
+tl.to("#a2", { x: 300, duration: 0.4, ease: "power2.inOut" }, 0.55);
+tl.to("#a2", { x: 0, duration: 0.3, ease: "power2.inOut" }, 1.05);
+tl.fromTo(".gr", { y: -1500 }, { y: 0, duration: 0.3, ease: "power4.in", stagger: 0.03 }, 1.5);
+tl.fromTo("#cam", { x: 0 }, { keyframes: [{ x: -22, duration: .04 }, { x: 19, duration: .04 }, { x: -11, duration: .04 }, { x: 0, duration: .04 }] }, 1.95);
+      tl.to({}, { duration: 0.01 }, 2.24);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

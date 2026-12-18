@@ -1,0 +1,46 @@
+name: ego - render (varios PCs) + montar
+on: workflow_dispatch
+jobs:
+  cena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        pasta: [00-pergunta,01-verdade,02-provar,03-lobby,04-esconde,05-abre,06-perde,07-apostado,08-cabeca,09-metodo,10-revanche,11-bolha,12-ranking,13-chorao,14-correr,15-fim]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: ff
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        continue-on-error: true
+      - if: steps.ff.outcome == 'failure'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: mkdir -p saida && cd ego/cenas/${{ matrix.pasta }} && npx --yes hyperframes@0.10.22 render --output $GITHUB_WORKSPACE/saida/${{ matrix.pasta }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "ego-${{ matrix.pasta }}", path: saida/*.mp4, retention-days: 3}
+  montar:
+    needs: cena
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: ff
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        continue-on-error: true
+      - if: steps.ff.outcome == 'failure'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ego-*", path: saida, merge-multiple: true}
+      - run: ls -la saida && python3 ego/montar.py
+      - uses: actions/upload-artifact@v4
+        with: {name: anuncio-ego, path: "saida/anuncio-ego.mp4", retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conferencia-ego
+          path: |
+            saida/folha-*.jpg
+            saida/congelados.txt
+          retention-days: 3

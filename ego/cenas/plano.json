@@ -1,0 +1,150 @@
+{
+ "lead": 0.4,
+ "fim": 60.6,
+ "cenas": [
+  {
+   "pasta": "00-pergunta",
+   "nome": "pergunta",
+   "ini": 0.0,
+   "fim": 2.7,
+   "transicao": null,
+   "lead": 0,
+   "dur": 2.7
+  },
+  {
+   "pasta": "01-verdade",
+   "nome": "verdade",
+   "ini": 2.7,
+   "fim": 5.7,
+   "transicao": "fade",
+   "lead": 0.4,
+   "dur": 3.4
+  },
+  {
+   "pasta": "02-provar",
+   "nome": "provar",
+   "ini": 5.7,
+   "fim": 8.5,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 3.2
+  },
+  {
+   "pasta": "03-lobby",
+   "nome": "lobby",
+   "ini": 8.5,
+   "fim": 11.95,
+   "transicao": "slideup",
+   "lead": 0.4,
+   "dur": 3.85
+  },
+  {
+   "pasta": "04-esconde",
+   "nome": "esconde",
+   "ini": 11.95,
+   "fim": 14.3,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 2.75
+  },
+  {
+   "pasta": "05-abre",
+   "nome": "abre",
+   "ini": 14.3,
+   "fim": 16.95,
+   "transicao": null,
+   "lead": 0,
+   "dur": 2.65
+  },
+  {
+   "pasta": "06-perde",
+   "nome": "perde",
+   "ini": 16.95,
+   "fim": 18.7,
+   "transicao": null,
+   "lead": 0,
+   "dur": 1.75
+  },
+  {
+   "pasta": "07-apostado",
+   "nome": "apostado",
+   "ini": 18.7,
+   "fim": 23.35,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 5.05
+  },
+  {
+   "pasta": "08-cabeca",
+   "nome": "cabeca",
+   "ini": 23.35,
+   "fim": 28.95,
+   "transicao": "fadeblack",
+   "lead": 0.4,
+   "dur": 6.0
+  },
+  {
+   "pasta": "09-metodo",
+   "nome": "metodo",
+   "ini": 28.95,
+   "fim": 33.15,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 4.6
+  },
+  {
+   "pasta": "10-revanche",
+   "nome": "revanche",
+   "ini": 33.15,
+   "fim": 36.35,
+   "transicao": "slideup",
+   "lead": 0.4,
+   "dur": 3.6
+  },
+  {
+   "pasta": "11-bolha",
+   "nome": "bolha",
+   "ini": 36.35,
+   "fim": 42.55,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 6.6
+  },
+  {
+   "pasta": "12-ranking",
+   "nome": "ranking",
+   "ini": 42.55,
+   "fim": 45.15,
+   "transicao": "slideleft",
+   "lead": 0.4,
+   "dur": 3.0
+  },
+  {
+   "pasta": "13-chorao",
+   "nome": "chorao",
+   "ini": 45.15,
+   "fim": 49.45,
+   "transicao": "slideup",
+   "lead": 0.4,
+   "dur": 4.7
+  },
+  {
+   "pasta": "14-correr",
+   "nome": "correr",
+   "ini": 49.45,
+   "fim": 51.7,
+   "transicao": null,
+   "lead": 0,
+   "dur": 2.25
+  },
+  {
+   "pasta": "15-fim",
+   "nome": "fim",
+   "ini": 51.7,
+   "fim": 60.6,
+   "transicao": "circleopen",
+   "lead": 0.4,
+   "dur": 9.3
+  }
+ ]
+}
