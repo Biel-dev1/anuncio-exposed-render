@@ -28,7 +28,7 @@
     .boom { position: absolute; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; background: radial-gradient(circle, #fff3c4 0%, #ffb020 35%, #ff3b30 65%, rgba(255,59,48,0) 72%); opacity: 0; }
     .cf { position: absolute; width: 18px; height: 30px; border-radius: 4px; }
     .co { position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3c4, #d4af37 55%, #7a5c14); border: 3px solid #5a4310; opacity: 0; }
-    #a2 { left: 340px; top: 560px; width: 400px; height: 400px; }
+    #a2 { left: 340px; top: 560px; width: 400px; height: 400px; opacity: 0; }
     #sh { position: absolute; left: 100px; top: 1200px; opacity: 0; filter: drop-shadow(0 0 24px rgba(243,215,122,.8)); }
     #sn { position: absolute; left: 640px; top: 1220px; opacity: 0; }
     .lg { position: absolute; width: 26px; height: 40px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #7fd3ff; opacity: 0; }
@@ -122,14 +122,14 @@ tl.fromTo("#sh", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, x: 0, y: 0,
 tl.to("#sh", { x: 280, y: -500, scale: 0.4, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.0);
 tl.fromTo("#a2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.3, ease: "back.out(2.2)" }, 1.45);
 tl.to("#a2", { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1 }, 1.77);
-tl.fromTo("#lg0", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 1.80);
-tl.fromTo("#lg1", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 2.08);
-tl.fromTo("#lg2", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 2.36);
-tl.fromTo("#lg3", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 2.64);
-tl.fromTo("#lg4", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 2.92);
-tl.fromTo("#lg5", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 3.20);
-tl.fromTo("#lg6", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 3.48);
-tl.fromTo("#lg7", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in" }, 3.76);
+tl.fromTo("#lg0", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 1.80);
+tl.fromTo("#lg1", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 2.08);
+tl.fromTo("#lg2", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 2.36);
+tl.fromTo("#lg3", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 2.64);
+tl.fromTo("#lg4", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 2.92);
+tl.fromTo("#lg5", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 3.20);
+tl.fromTo("#lg6", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 3.48);
+tl.fromTo("#lg7", { opacity: 0.9, y: 0 }, { opacity: 0, y: 280, duration: 0.7, ease: "power1.in", immediateRender: false }, 3.76);
 tl.fromTo("#sn", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.3, ease: "back.out(2.2)" }, 2.75);
 tl.to("#sn .bar", { fill: "#ff3b30", duration: 0.05 }, 3.53);
 tl.to("#sn .bar:nth-child(4)", { opacity: 0.12, duration: 0.05 }, 3.55);
